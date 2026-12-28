@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoA technology | AGI Lab</title>
+<meta name="description" content="CoA links Alpha Neurons together. It protects the neurons in frequent use and learns with the rest, so it forgets less.">
+<meta property="og:title" content="CoA technology | AGI Lab"><meta property="og:description" content="CoA links Alpha Neurons together. It protects the neurons in frequent use and learns with the rest, so it forgets less."><meta property="og:type" content="website"><meta property="og:url" content="https://realbrother-agilab.github.io/technology/">
+<link rel="canonical" href="https://realbrother-agilab.github.io/technology/"><link rel="alternate" hreflang="en" href="https://realbrother-agilab.github.io/technology/"><link rel="alternate" hreflang="ko" href="https://realbrother-agilab.github.io/ko/technology/"><link rel="alternate" hreflang="zh-Hant" href="https://realbrother-agilab.github.io/zh-tw/technology/"><link rel="alternate" hreflang="zh-Hans" href="https://realbrother-agilab.github.io/zh-cn/technology/"><link rel="alternate" hreflang="x-default" href="https://realbrother-agilab.github.io/technology/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 8h16' stroke='%237a4a98' stroke-width='2'/%3E%3Crect x='1' y='4' width='6' height='8' rx='3' fill='%231f5f9f'/%3E%3Crect x='9' y='4' width='6' height='8' rx='3' fill='%231f5f9f'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#17181b;--soft:#565b64;--line:#cfd3d9;--pale:#e9ecf0;--blue:#1f5f9f;--violet:#7a4a98;--hot:#f0561d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Inter","Segoe UI",system-ui,sans-serif;word-break:normal;overflow-wrap:break-word;overflow-x:clip}
+header,section,footer,.over{padding-inline:max(20px,5vw,calc((100vw - 1240px)/2))}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+p{margin:0;max-width:36em}
+button{font:inherit;color:inherit;cursor:pointer}
+.act{background:var(--ink);color:#fff;border:0;border-radius:3px;min-height:48px;padding:8px 22px;font-weight:600;transition:background .15s,transform .1s}.act:hover{background:var(--hot)}.act:active{transform:scale(.97)}
+.txt{background:none;border:0;min-height:44px;padding:6px 0;text-decoration:underline;text-underline-offset:5px}
+.hero{position:relative;height:clamp(560px,calc(98svh - 104px),840px);background:linear-gradient(#fdfdfe 20%,#d9dee5);overflow:hidden;display:flex;flex-direction:column}
+#cell{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#cell:active{cursor:grabbing}
+.hero>:not(canvas){position:relative;pointer-events:none}.hero a,.hero button{pointer-events:auto}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-block:20px}
+header strong{font-size:19px}header>span{color:var(--soft);font-size:15px;margin-right:auto}
+.lang{display:flex;gap:16px;font-size:15px}.lang>*{padding:6px 0}.lang b{font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 60px;align-items:end;padding-top:clamp(14px,3.5vh,44px)}
+h1{font-size:clamp(36px,5vw,64px);line-height:1.16;font-weight:650;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.top p+p{margin-top:8px}
+.ctl{padding-block:14px;min-height:104px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.ctl p{flex:0 1 25em;font-size:16px}
+.trace:has(>:empty){visibility:hidden}.trace{margin-left:auto;font-size:14px;color:#454a52;width:230px}
+#trace{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:68px;margin-bottom:6px}#trace i{display:block;height:5px;background:#9aa1ab;transition:width .3s}#trace i:last-child{background:var(--hot)}
+section{padding-block:clamp(52px,7vw,104px)}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:26px clamp(28px,5vw,72px);align-items:center}
+.two.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.two.flip>:first-child{order:2}
+.tint{background:var(--pale)}
+h2{font-size:clamp(27px,3vw,38px);line-height:1.25;font-weight:650;letter-spacing:-.015em;margin:0 0 14px}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+.steps{display:grid;margin:24px 0 8px;border-top:1px solid var(--line)}
+.steps button{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:52px;color:var(--soft);position:relative}
+.steps b{font-weight:600}.steps span{font-size:15px;line-height:1.5}
+.steps [aria-current]{color:var(--ink)}.steps [aria-current]::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--hot);transform-origin:left}
+.auto .steps [aria-current]::after{animation:run var(--beat) linear}@keyframes run{from{transform:scaleX(0)}}
+.links{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+#field{display:block;width:100%;aspect-ratio:8/5.6;touch-action:manipulation;cursor:pointer}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:3px;margin-top:24px}.seg button{background:none;border:0;min-height:46px;padding:6px 24px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#stack{display:block;width:100%;height:auto}#stack g{transition:transform .8s cubic-bezier(.6,0,.2,1),opacity .6s}#stack text{font-size:19px;fill:var(--ink)}
+.is-orig .co{transform:translate(190px,95px);opacity:0}.is-new .at{transform:translate(-190px,-95px);opacity:0}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin-top:26px}.big span{white-space:pre-line}.big b{font-size:clamp(64px,9vw,124px);line-height:1;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:2.35em}
+#plot{display:block;width:100%;height:280px;touch-action:pan-y;cursor:ew-resize}#plot text{font-size:15px;fill:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:ew-resize}
+input::-webkit-slider-runnable-track{height:2px;background:var(--ink)}input::-moz-range-track{height:2px;background:var(--ink)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:var(--hot);border:4px solid #fff;box-shadow:0 1px 5px #0006}input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--hot);border:4px solid #fff;box-shadow:0 1px 5px #0006}
+table{border-collapse:collapse;width:100%;margin-top:22px}
+th,td{text-align:left;vertical-align:baseline;padding:17px 24px 17px 0;border-top:1px solid var(--line);font-weight:400}
+td:nth-child(2){font-size:clamp(28px,3vw,38px);line-height:1.2;font-weight:650;letter-spacing:-.02em;white-space:nowrap}td:last-child{color:var(--soft)}th{width:22%}td:nth-child(2){width:24%}
+.dark{background:var(--ink);color:#f2f3f5}.dark a{color:#9cc6ee}.dark .note{color:#b4bac3}.dark .act{background:#f2f3f5;color:var(--ink)}.dark .act:hover{background:var(--hot);color:#fff}
+.head{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+#map{display:block;width:100%;height:clamp(230px,30vw,400px);margin-top:28px;cursor:crosshair;touch-action:pan-y}
+.read{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:12px;font-variant-numeric:tabular-nums;min-height:1.7em}.read b{color:#ff8a57;margin-left:auto}
+.mail{font-size:clamp(21px,3vw,34px);font-weight:600;letter-spacing:-.01em}
+footer{padding-block:0 36px;color:var(--soft);font-size:15px}
+.nogl #cell,.nogl+.ctl{display:none}.nogl{height:auto;padding-bottom:60px}
+@media(max-width:860px){.two,.two.flip{grid-template-columns:minmax(0,1fr)}.two.flip>:first-child{order:0}.top{grid-template-columns:minmax(0,1fr)}.hero{height:auto;min-height:calc(100svh - 150px)}#cell{position:static;order:9;flex:1 0 300px;height:300px;max-height:110vw}}
+@media(max-width:620px){body{font-size:16px}header>span{width:100%;order:3}header strong{margin-right:auto}.lang{gap:12px;font-size:14px}.trace{margin-left:0;width:100%}#trace{height:41px}.ctl{gap:10px 20px;padding-block:14px}.steps button{grid-template-columns:6.4em minmax(0,1fr)}
+#stack text{font-size:26px}#plot{height:230px}tr{display:block;padding:14px 0;border-top:1px solid var(--line)}th,td{display:block;border:0;padding:0;width:auto!important}.read b{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
+.nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px;margin-right:auto;margin-left:14px}.nav a{color:inherit;text-decoration:none;padding:6px 0}.nav a:hover,.nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+header strong a{color:inherit;text-decoration:none}header>span{margin-right:0}
+.head1{padding-block:clamp(30px,4.5vw,64px) clamp(48px,6vw,88px)}.head1 h1{font-size:clamp(33px,4.2vw,54px);margin-bottom:18px}
+.dark header a,.dark .lang a{color:inherit}.dark header>span{color:#b4bac3}
+.wide{max-width:none}.lead{font-size:18px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.btns a{display:inline-flex;align-items:center;text-decoration:none}.act.line{background:none;box-shadow:inset 0 0 0 1px currentColor;color:inherit}.dark .act.line{color:#f2f3f5}.btns a.act:not(.line){color:#fff}.dark .btns a.act:not(.line){color:var(--ink)}
+canvas.fig{display:block;width:100%}
+.cmp td{font-size:17px!important;font-weight:400!important;letter-spacing:0!important;line-height:1.6!important;white-space:normal!important;width:auto!important;color:var(--soft)}.cmp td:last-child{color:var(--ink);font-weight:600!important}.cmp thead th{border:0;padding-block:0 10px;font-size:15px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:30px 36px;margin-top:28px}.cols>*{border-top:2px solid currentColor;padding-top:14px}.cols h3,dt{font-size:20px;line-height:1.4;font-weight:600;margin:0 0 6px}.cols p,dd{margin:0;color:var(--soft)}.dark .cols p,.dark dd{color:#c9ced6}.cols small{display:block;margin-top:10px;font-size:15px;color:var(--blue);font-weight:600}
+dl{margin:22px 0 0;display:grid;gap:18px}
+.scroll,pre{overflow-x:auto}.led td{font-size:16px!important;font-weight:400!important;letter-spacing:0!important;width:auto!important;padding-block:12px;color:inherit}.led th{width:auto;font-size:15px;color:var(--soft);padding-block:0 10px;border:0}.led .num{text-align:right;font-variant-numeric:tabular-nums}
+pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;font:14.5px/1.8 Consolas,"SF Mono",Menlo,monospace}code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.93em;overflow-wrap:anywhere}
+.slots{display:grid;gap:4px;font-variant-numeric:tabular-nums}.slots>div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.4em 5.6em;gap:12px;align-items:center;font-size:15px}.slots span{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.slots span button{border:0;min-height:34px;padding:0;font-size:13px;color:#fff;transition:background .3s}.slots code{font-size:15px}.slots .bad{color:#c73f0c;font-weight:600}
+.info td{font-size:17px!important;font-weight:400!important;letter-spacing:0!important;white-space:normal!important;width:auto!important;color:var(--ink);line-height:1.6!important;padding-block:13px}.info th{padding-block:13px}
+.count{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:10px;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.nav{order:4;width:100%;margin-left:0}}
+@media(max-width:620px){.ctl .txt{order:3}.led tr{display:table-row}.led td,.led th{display:table-cell;padding:10px 14px 10px 0;border-top:1px solid var(--line);font-size:14px!important}.cmp thead{display:none}.cmp td::before{content:attr(data-l) ": ";font-weight:400;color:var(--soft)}.slots>div{grid-template-columns:minmax(0,1fr) 5.4em;gap:4px 10px;padding-bottom:6px}.slots>div>b{display:none}.slots>div>em{grid-column:1/-1}.slots span button{min-height:30px;font-size:12px;letter-spacing:-.03em}}
+.slots em{font-style:normal}.slots>div>em:empty{display:none}
+#heads{height:clamp(260px,37vw,480px);margin-top:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center;margin-top:12px;font-variant-numeric:tabular-nums}.pair b{font-size:19px}
+@media(max-width:620px){#heads{height:470px}.pair{font-size:15px}}
+.slots span button{white-space:nowrap}.led td{white-space:normal!important}
+@media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
+</style>
+</head>
+<body>
+<main>
+<header><strong><a href="../index.html">AGI Lab</a></strong><span>Real Brother Inc.</span><nav class="nav"><a href="../technology/index.html" aria-current=page>CoA technology</a><a href="../aibom-n/index.html">AIBOM-N</a><a href="../about/index.html">About</a></nav><div class="lang"><b lang="en">English</b><a href="../ko/technology/index.html" lang="ko">한국어</a><a href="../zh-tw/technology/index.html" lang="zh-Hant">繁體中文</a><a href="../zh-cn/technology/index.html" lang="zh-Hans">简体中文</a></div></header>
+<section class="head1"><div class="two"><div><h1>How CoA learns</h1><p>Each CoA neuron carries one value that says how consolidated it is. That single value sets both how fast the neuron learns and whether it is protected. The four steps below repeat for every piece of text.</p>
+<div class="steps" id="steps"><button type="button"><b>Read</b><span>Reads one piece of text and blends it into a state of fixed size. Past text is not stored separately.</span></button><button type="button"><b>Compete</b><span>Neurons compete on how strongly they respond to this input. Only the strongest switch on.</span></button><button type="button"><b>Consolidate</b><span>Neurons that win often consolidate, and those used less loosen again. A neuron past the threshold is protected.</span></button><button type="button"><b>Learn</b><span>Corrects the weights according to the error. Protected neurons are skipped; only those not yet consolidated change.</span></button></div>
+<button class="txt" id="play" type="button" data-on="Pause" data-off="Play">Pause</button></div>
+<div><canvas class="fig" id="engine" style="aspect-ratio:24.4/16.4" data-labels="Text being read|State|Neurons|Weights" role="img" aria-label="Drawing of CoA's four steps. The piece of text, the fixed-size state, how consolidated each neuron is, and the neuron weights change in turn"></canvas><p class="note">This model shows the principle.</p></div></div></section>
+
+<section class="tint"><h2>Why</h2><p class="lead">Adding new knowledge means paying for costly retraining or risking the loss of existing abilities. In CoA, each neuron regulates for itself how much to keep and how much to change.</p>
+<table class="cmp"><thead><tr><th></th><th>Today's AI</th><th>CoA</th></tr></thead><tbody>
+<tr><th scope="row">Learning new knowledge</th><td data-l="Today's AI">Retrains, or overwrites existing abilities</td><td data-l="CoA">Leaves imported weights as they are and trains only new parts</td></tr>
+<tr><th scope="row">Reading long text</th><td data-l="Today's AI">Uses more memory as the text gets longer</td><td data-l="CoA">The parts that run on CoA need no extra memory</td></tr>
+<tr><th scope="row">Calculations that must be right</th><td data-l="Today's AI">Generates answers by probability, so numbers can be wrong</td><td data-l="CoA">Hands them to slots that calculate by fixed rules</td></tr></tbody></table></section>
+
+<section><h2>How it differs from a Transformer</h2>
+<table class="cmp"><thead><tr><th></th><th>Transformer</th><th>CoA</th></tr></thead><tbody>
+<tr><th scope="row">How it remembers past text</th><td data-l="Transformer">Keeps a record of everything read and looks back at it</td><td data-l="CoA">Carries a summary forward in a fixed-size state</td></tr>
+<tr><th scope="row">When the text gets longer</th><td data-l="Transformer">The record grows, and memory and computation grow with it</td><td data-l="CoA">Memory and computation per piece of text stay constant</td></tr>
+<tr><th scope="row">What changes when it learns</th><td data-l="Transformer">Ordinary fine-tuning changes all the weights</td><td data-l="CoA">Only the weights of neurons not yet consolidated</td></tr>
+<tr><th scope="row">How it decides what to protect</th><td data-l="Transformer">No built-in mechanism</td><td data-l="CoA">Decided by the competition between neurons</td></tr></tbody></table></section>
+
+<section class="tint"><div class="two flip"><div><h2>How we move a large open model to CoA</h2><p>We do not retrain the whole model. Only the part that links one piece of text to another is replaced with CoA.</p>
+<div class="seg"><button type="button" id="b0" aria-pressed="false">Original</button><button type="button" id="b1" aria-pressed="true">After the move</button></div>
+<dl><div><dt>Attention</dt><dd>Replaced with CoA, and fitted layer by layer to reproduce the original's output. 25% of the original heads, including those that retrieve information, stay as they were.</dd></div><div><dt>Layers that hold knowledge (FFN, MoE)</dt><dd>Use the original weights as they are. They stay unchanged when the model learns later.</dd></div><div><dt>New parts</dt><dd>This is where the model learns from customer data. Only these parts are trained.</dd></div></dl></div>
+<svg id="stack" class="is-new" viewBox="60 0 700 600" role="img" aria-label="Only attention is replaced with CoA. The knowledge layers stay as they are, and only the new part, in violet, is trained."></svg></div></section>
+
+<section><h2>Retrieval heads and the KV cache</h2><p class="lead">We keep only 25% of the original heads, including those that retrieve information, and replace the rest with CoA. The KV cache that builds up over long text falls to a quarter, while retrieval stays at the original's level.</p>
+<canvas class="fig" id="heads" role="img" aria-label="As text gets longer, the cache of all 128 heads grows in the original, but only 32 grow in the moved model"></canvas>
+<div class="pair"><div><b>Original</b><br>All 128 heads · KV cache 100%</div><div><b>After the move</b><br>Only 32 original heads · KV cache 25%</div></div>
+<table class="cmp"><thead><tr><th></th><th>Original</th><th>After the move</th></tr></thead><tbody>
+<tr><th scope="row">Original heads kept</th><td data-l="Original">128</td><td data-l="After the move">32 (25%)</td></tr>
+<tr><th scope="row">KV cache at 2,048 tokens (calculated)</th><td data-l="Original">100%</td><td data-l="After the move">35%</td></tr>
+<tr><th scope="row">KV cache at 32,768 tokens (calculated)</th><td data-l="Original">100%</td><td data-l="After the move">26%</td></tr>
+<tr><th scope="row">Finding information in text (correct)</th><td data-l="Original">84.4%</td><td data-l="After the move">90.3%</td></tr>
+<tr><th scope="row">Repeating a passage from 960 tokens back</th><td data-l="Original">95.1%</td><td data-l="After the move">94.2%</td></tr>
+<tr><th scope="row">Text prediction (perplexity ratio, lower is better)</th><td data-l="Original">1</td><td data-l="After the move">1.05</td></tr></tbody></table>
+<p class="note wide">Measured on the open model Pythia-1B. Figures for the moved model are the average of three training runs. Quality was measured on text of up to 2,048 tokens. The positions of the kept heads in the drawing are only an example.</p></section>
+
+<section class="tint"><div class="two"><div><h2>Inference compute by text length</h2><p>The longer the text, the less compute a model moved to CoA needs compared with the original.</p><div class="big"><b id="pct">33%</b><span id="at"></span></div></div>
+<div><svg id="plot" role="img" aria-label="Compute by text length: 107% at 512 tokens, 99% at 2K, 78% at 8K, 50% at 32K, 33% at 128K"></svg><input type="range" id="len" min="0" max="4" step="1" value="4" aria-label="Text length"></div></div>
+<div class="cols"><div><h3>Calculated</h3><p>In a Transformer, the record to look back over grows with the text. The parts replaced with CoA only update a fixed-size state. The chart shows the calculated computation per generated token after moving an open 1-billion-parameter model to CoA, with the original as 100%. For this model, lengths of 8,192 tokens and above are calculated only; we have not measured text quality there.</p></div>
+<div><h3>Measured</h3><p>Measurements point the same way. On another open model (0.8 billion parameters), we timed the 6 attention layers we replaced. At 32,768 tokens they took 0.74× the original's time and 0.51× its KV cache. On 24 information-retrieval questions the result was the same as the original. At 8,192 tokens or fewer they are still slower than the original. We have not measured power.</p></div></div></section>
+
+<section><h2>Research areas</h2><p>We validate in software first, then extend to chips as the evidence builds.</p>
+<div class="cols"><div><h3>CoA AI</h3><p>Models trained directly with CoA, and large open models moved into the CoA structure without training them again from scratch.</p></div>
+<div><h3>Slot composition engine</h3><p>AI makes the judgments. Slots with fixed rules do the work that must not be wrong, such as accounting and running code.</p></div>
+<div><h3>Learning on existing AI chips</h3><p>Chips used only to produce answers (NPUs) learn on the chip itself. No new chip is needed.</p></div>
+<div><h3>Neuromorphic silicon</h3><p>A dedicated chip modelled on the brain. The target is a chip that learns and works on less than 1 W.</p></div></div></section>
+
+<section class="tint"><h2>What we have measured so far</h2>
+<table><tbody>
+<tr><th scope="row">Every attention layer replaced in an open 30-billion-parameter model</th><td>25/25 layers</td><td>It found information in long text 94.5% of the time, the same as the original. Perplexity, a measure of text-prediction error, was 8.23, slightly higher than the original's 7.64.</td></tr>
+<tr><th scope="row">Forgetting after learning something new</th><td>0.42×</td><td>For a CAD model trained further on new data. Taking full fine-tuning of the original as 1, it forgot less than half as much.</td></tr>
+<tr><th scope="row">Accounting ledgers recalculated</th><td>19,912</td><td>Every result from the slot composition engine matched the original.</td></tr>
+<tr><th scope="row">Real hardware that learned on the chip</th><td>2 types</td><td>Shown on an FPGA board and on a commercial NPU in volume production.</td></tr></tbody></table>
+<p class="note wide">CoA is built to reduce forgetting, not to remove it completely. How much it helps depends on the task, and where needed we also replay earlier training material. Trained from scratch under the same conditions, a CoA model's text-prediction error was about 0.8% higher than a Transformer's.</p></section>
+
+<section class="dark"><h2>Contact</h2><p>We would like to hear from companies that want models to keep growing on their own data, makers of AI chips and servers, and labs interested in joint research.</p><p style="margin-top:12px"><a class="mail" href="mailto:agilab2025@gmail.com">agilab2025@gmail.com</a></p>
+<p class="note">Patent applications filed for CoA's core learning method and model transplant technology.</p></section>
+
+</main>
+<footer>Real Brother Inc. · AGI Lab</footer>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const INK='#17181b',BLUE='#1f5f9f',VIO='#7a4a98',HOT='#f0561d';
+let seed=2718;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,j=a=>(rnd()-.5)*a;
+/* run a frame loop only while the element is on screen */
+const loop=(node,fn)=>{let on=false,last=0;const f=t=>{if(!on)return;fn(t,Math.min(100,t-last||16));last=t;requestAnimationFrame(f)};const io=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(f)}else if(!v)on=false});io.observe(node)};
+const fit=c=>{const r=Math.min(2,devicePixelRatio||1),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return r};
+/* the four steps, from the text at the top to the weights at the bottom */
+{
+const c=$('engine'),g=c.getContext('2d'),N=12,LIM=.55,BEAT=3000,box=c.closest('section'),btn=[...$('steps').children],FONT=getComputedStyle(document.body).fontFamily,lab=c.dataset.labels.split('|');box.style.setProperty('--beat',BEAT+'ms');
+const V=[.72,.3,.6,.18,.44,.66,.25,.5,.12,.62,.36,.22],bias=V.map(v=>v+.15),H=V.slice(),M=V.map(()=>rnd()),Md=M.slice(),W=[...Array(N*3)].map(()=>rnd()),Wd=W.slice();let pos=3,on=new Set([0,2,5,9]),st=0,age=0,auto=!calm;
+const hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),mix=(a,b,t)=>{const x=hex(a),y=hex(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*clamp(t,0,1)).toString(16).padStart(2,'0')).join('')};
+const go=n=>{st=n;age=0;if(n===0){pos=(pos+1)%N;on=new Set();M.forEach((m,i)=>M[i]=m*.5+rnd()*.5)}
+if(n===1)on=new Set(V.map((_,i)=>[bias[i]*.6+rnd(),i]).sort((a,b)=>b[0]-a[0]).slice(0,4).map(x=>x[1]));
+if(n===2)V.forEach((v,i)=>V[i]=clamp(v+(on.has(i)?.1:-.045),.08,.95));
+if(n===3)W.forEach((v,i)=>{if(V[i%N]<=LIM)W[i]=(v+.3+rnd()*.4)%1});
+btn.forEach((b,i)=>i===n?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'))};
+const set=a=>{auto=a;box.classList.toggle('auto',a);$('play').textContent=a?$('play').dataset.on:$('play').dataset.off;age=0};
+btn.forEach((b,i)=>b.onclick=()=>{set(false);if(i>1&&!on.size)go(1);go(i)});$('play').onclick=()=>set(!auto);go(0);set(auto);
+const poly=(p,f)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=f;g.fill()};
+loop(c,(t,dt)=>{const r=fit(c),w=c.width/r,h=c.height/r;g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);age+=dt;if(auto&&age>BEAT)go((st+1)%4);
+const a=Math.min(w/24.4,h/16.4),ox=w/2,oy=3.9*a,z0=[2.6,1.9,.9,0],y0=[0,3,6,9],P=(x,y,z)=>[ox+(x-y)*a,oy+(x+y)*a*.5-z*a],e=calm?1:Math.min(1,dt*.006);
+const slab=(k,d)=>{const y=y0[k],z=z0[k],q=[P(-.15,y-.15,z),P(N+.15,y-.15,z),P(N+.15,y+d+.15,z),P(-.15,y+d+.15,z)],dn=p=>[p[0],p[1]+.22*a];poly([q[3],q[2],dn(q[2]),dn(q[3])],'#c3c9d1');poly([q[2],q[1],dn(q[1]),dn(q[2])],'#a4abb5');poly(q,'#e9ecf0')};
+const cube=(x,y,z,hh,base,top)=>{const m=.08,A=P(x+m,y+m,z+hh),B=P(x+1-m,y+m,z+hh),C=P(x+1-m,y+1-m,z+hh),D=P(x+m,y+1-m,z+hh),dn=p=>[p[0],p[1]+hh*a];if(hh>.03){poly([D,C,dn(C),dn(D)],mix(base,'#000000',.08));poly([C,B,dn(B),dn(C)],mix(base,'#000000',.32))}poly([A,B,C,D],top)};
+const run=clamp((age-150)/1100,0,1),done=clamp((age-1100)/500,0,1),fly=(p,q,col)=>{if(run<=0||run>=1)return;const s=Math.max(0,run-.22),l=(k)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k];g.strokeStyle=col;g.lineWidth=Math.max(2,a*.13);g.lineCap='round';g.beginPath();g.moveTo(...l(s));g.lineTo(...l(run));g.stroke()};
+const text=(k,left)=>{g.font='600 '+clamp(a*.62,13,18)+'px '+FONT;g.fillStyle=INK;g.textAlign=left?'right':'left';const p=left?P(0,y0[k]+1,z0[k]):P(N,y0[k],z0[k]);g.fillText(lab[k],p[0]+(left?-12:12),p[1]+(k===1?-a*.75:5))};
+slab(0,1);for(let x=0;x<N;x++){const col=x===pos?HOT:x<pos?'#8d949e':'#d5dae0';cube(x,0,z0[0],x===pos?.5:.18,col,mix(col,'#ffffff',.2))}
+slab(1,1);if(st===0)for(let x=0;x<N;x++)fly(P(pos+.5,.5,z0[0]+.3),P(x+.5,3.5,z0[1]+.1),HOT);
+for(let x=0;x<N;x++){Md[x]+=(M[x]-Md[x])*(st===0?e*done:e);const col=mix('#cfd5dc','#3c424c',Md[x]);cube(x,3,z0[1],.18,col,mix(col,HOT,st===0?done*(1-clamp((age-1700)/600,0,1))*.6:0))}
+slab(2,1);if(st===1)for(let x=0;x<N;x++)fly(P(x+.5,4.1,z0[1]+.1),P(x+.5,6,z0[2]+H[x]*2.6),on.has(x)?HOT:'#b4bac3');
+for(let x=0;x<N;x++){H[x]+=(V[x]-H[x])*e;const p=H[x]>LIM,col=p?BLUE:'#a07cba',lit=on.has(x)?(st===1?done:st===2?1:0):0;cube(x,6,z0[2],H[x]*2.6,col,mix(mix(col,'#ffffff',.28),HOT,lit))}
+g.setLineDash([5,5]);g.strokeStyle=INK;g.lineWidth=1.4;g.beginPath();g.moveTo(...P(0,7,z0[2]+LIM*2.6));g.lineTo(...P(N,7,z0[2]+LIM*2.6));g.stroke();g.setLineDash([]);
+slab(3,3);if(st===3)for(let x=0;x<N;x++)if(H[x]<=LIM)fly(P(x+.5,7,z0[2]+.2),P(x+.5,10.5,z0[3]+.1),HOT);
+for(let y=0;y<3;y++)for(let x=0;x<N;x++){const i=y*N+x,p=H[x]>LIM;Wd[i]+=(W[i]-Wd[i])*(st===3?e*done:e);const col=p?mix('#8fb3d6',BLUE,Wd[i]):mix('#e2d3eb',VIO,Wd[i]);cube(x,9+y,z0[3],.14,col,st===3&&!p&&done>0&&done<1?mix(col,HOT,.75):col)}
+text(0,1);text(1,1);text(2,0);text(3,0)});
+}
+{
+const s=$('stack'),big=innerWidth<620,pl=(x,y,w,d,h,t,l,r)=>{const a=w*.866,b=w*.5,c=d*.866,e=d*.5,p=(...q)=>q.map(v=>v.join(' ')).join('L');return`<path fill="${t}" d="M${p([x,y],[x+a,y+b],[x+a-c,y+b+e],[x-c,y+e])}Z"/><path fill="${l}" d="M${p([x-c,y+e],[x+a-c,y+b+e],[x+a-c,y+b+e+h],[x-c,y+e+h])}Z"/><path fill="${r}" d="M${p([x+a-c,y+b+e],[x+a,y+b],[x+a,y+b+h],[x+a-c,y+b+e+h])}Z"/>`};
+let o='';for(let i=2;i>=0;i--){const y=34+i*122,dl=`style="transition-delay:${(2-i)*90}ms"`;o+=pl(250,y+62,250,200,24,'#fbfcfd','#c3c9d1','#a4abb5')+`<g class="at" ${dl}>${pl(250,y,250,200,24,'#8d949e','#6b727c','#50565f')}</g><g class="co" ${dl}>${pl(250,y,250,200,24,'#3f83c4',BLUE,'#174a7d')}${pl(262,y+72,58,58,15,'#a878c4',VIO,'#5c3576')}</g>`}
+const x=492,lab=(y,t,cl)=>`<g class="${cl}"><path d="M${x-26} ${y}H${x}" stroke="${INK}" stroke-width="1.4"/><text x="${x+8}" y="${y+6}">${t}</text></g>`;
+o+=lab(170,'Attention','at')+lab(170,'CoA','co')+lab(232,'Knowledge layers','')+`<g class="co"><path d="M262 112V22H${x}" fill="none" stroke="${INK}" stroke-width="1.4"/><text x="${x+8}" y="28">New part</text></g>`;s.innerHTML=o;
+const pick=n=>{s.setAttribute('class',n?'is-new':'is-orig');$('b0').setAttribute('aria-pressed',!n);$('b1').setAttribute('aria-pressed',!!n)};$('b0').onclick=()=>pick(0);$('b1').onclick=()=>pick(1);
+}
+/* 16 x 8 attention heads: every original head keeps a growing cache, a moved model keeps it for a quarter of them */
+{
+const c=$('heads'),g=c.getContext('2d'),X=16,Y=8,K=new Set();while(K.size<32)K.add(rnd()*128|0);const J=[...Array(128)].map(()=>rnd());let T=calm?1:0,hold=0;
+const sh=(b,k)=>{const v=[1,3,5].map(i=>parseInt(b.slice(i,i+2),16));return`rgb(${v.map(x=>Math.round(k>0?x+(255-x)*k:x*(1+k))).join()})`},poly=(p,f)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fillStyle=f;g.fill()};
+const field=(ox,oy,a,H,moved)=>{const P=(x,y,z)=>[ox+(x-y)*a,oy+(x+y)*a*.5-z];poly([P(-.3,-.3,0),P(X+.3,-.3,0),P(X+.3,Y+.3,0),P(-.3,Y+.3,0)],'#e3e7ec');
+for(let s=0;s<X+Y-1;s++)for(let y=0;y<Y;y++){const x=s-y;if(x<0||x>=X)continue;const i=y*X+x,kv=!moved||K.has(i),h=kv?a*.2+T*H:a*.22,b=kv?'#767c86':'#2f74b5',m=.1,A=P(x+m,y+m,h),B=P(x+1-m,y+m,h),C=P(x+1-m,y+1-m,h),D=P(x+m,y+1-m,h),dn=p=>[p[0],p[1]+h];
+poly([D,C,dn(C),dn(D)],sh(b,-.06));poly([C,B,dn(B),dn(C)],sh(b,-.34));poly([A,B,C,D],kv&&T<1?HOT:sh(b,.2+J[i]*.22))}};
+loop(c,(t,dt)=>{const r=fit(c),w=c.width/r,h=c.height/r,tall=w<560;g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);if(!calm){if(T<1)T=Math.min(1,T+dt/5200);else if((hold+=dt)>3600){hold=0;T=0}}
+const W=tall?w:w/2,h1=tall?h/2:h,a=Math.min(W/25.5,h1/17.5),H=h1-a*13;[0,1].forEach(k=>field((tall?w/2:W*(k+.5))-a*4,(tall?k*h1:0)+h1-a*12.4,a,H,k))});
+}
+{
+const D=[107,99,78,50,33],K=['512','2K','8K','32K','128K'],s=$('plot'),r=$('len');
+const draw=()=>{const w=s.clientWidth,h=s.clientHeight,n=+r.value,X=i=>14+i*(w-28)/4,Y=v=>h-30-v*(h-66)/107,b=h-30;s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+const pts=D.map((v,i)=>[X(i),Y(v)]),cut=pts.slice(0,n+1);
+s.innerHTML=`<path d="M${X(0)} ${Y(100)}L${X(n)} ${Y(100)}L${cut.slice().reverse().map(p=>p.join(' ')).join('L')}Z" fill="${BLUE}" opacity=".14"/><path d="M0 ${b}H${w}" stroke="${INK}"/><path d="M0 ${Y(100)}H${w}" stroke="#565b64" stroke-dasharray="5 5"/><path d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#a9c3dd" stroke-width="3"/><path d="M${cut.map(p=>p.join(' ')).join('L')}" fill="none" stroke="${BLUE}" stroke-width="4"/><path d="M${X(n)} ${Y(D[n])}V${b}" stroke="${HOT}" stroke-width="2"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===n?9:5}" fill="${i===n?HOT:i<n?BLUE:'#a9c3dd'}"/><text x="${clamp(p[0],18,w-20)}" y="${h-7}" text-anchor="middle"${i===n?' font-weight="700"':''}>${K[i]}</text>`).join('')+`<text x="${w}" y="${Y(100)-12}" text-anchor="end">Original 100%</text>`;
+$('pct').textContent=D[n]+'%';$('at').textContent='of the original compute\nText length '+K[n]+' tokens';r.setAttribute('aria-valuetext',K[n]+' tokens, '+D[n]+'%')};
+r.oninput=draw;let down=false;const mv=e=>{const q=s.getBoundingClientRect();r.value=Math.round((e.clientX-q.left-14)/(q.width-28)*4);draw()};s.onpointerdown=e=>{down=true;s.setPointerCapture(e.pointerId);mv(e)};s.onpointermove=e=>down&&mv(e);s.onpointerup=s.onpointercancel=()=>down=false;const ro=new ResizeObserver(draw);ro.observe(s);
+}
+}
+</script>
+</body>
+</html>

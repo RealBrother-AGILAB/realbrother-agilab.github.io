@@ -125,7 +125,7 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 <table class="g2"><tbody><tr><th scope="row">Neurons from another model mixed in, then INT4</th><td>25 of 25</td><td>SmolLM2-135M. All found, with no false alarms.</td></tr><tr><th scope="row">One expert swapped, then INT4</th><td>1,024</td><td>OLMoE-1B-7B. All of that expert's neurons were flagged, and nothing else.</td></tr><tr><th scope="row">Four copies with only the precision changed</th><td>0 mismatched</td><td>FP8 and INT4 copies of SmolLM2-135M, 46,502 places compared in each.</td></tr></tbody></table>
 <p class="note wide">A match means the model is the same as the original. It does not mean the model is safe. In a copy with reduced precision, very small edits can be missed.</p></section>
 <section class="dark"><h2>Fingerprints are signed</h2><p class="lead">AIBOM-N writes the fingerprints of every neuron to a ledger that the issuer signs. If someone alters the fingerprints as well, it shows at once.</p>
-<div class="btns"><a class="act" href="../../aibom-n/index.html">See AIBOM-N</a><a class="act line" href="../../lessons/design-and-learn/index.html">Lesson 7</a><a class="act line" href="../../lessons/neuron/index.html">Back to lesson 1</a></div></section>
+<div class="btns"><a class="act" href="../../aibom-n/index.html">See AIBOM-N</a><a class="act line" href="../../lessons/design-and-learn/index.html">Lesson 7</a><a class="act line" href="../../lessons/transplant/index.html">Lesson 9: Transplanting a model</a></div></section>
 
 </main>
 <footer>Real Brother Inc. · AGI Lab</footer>

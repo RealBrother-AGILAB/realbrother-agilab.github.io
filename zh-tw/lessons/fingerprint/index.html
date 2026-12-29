@@ -125,7 +125,7 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 <table class="g2"><tbody><tr><th scope="row">混入別的模型的神經元後轉為 INT4</th><td>25 / 25</td><td>SmolLM2-135M。全部找到，沒有誤判。</td></tr><tr><th scope="row">調換一個專家後轉為 INT4</th><td>1,024 個</td><td>OLMoE-1B-7B。準確指出該專家的全部神經元，沒有其他。</td></tr><tr><th scope="row">4 種只改變精度的副本</th><td>0 個不符</td><td>SmolLM2-135M 的 FP8 與 INT4 副本，各比對 46,502 處。</td></tr></tbody></table>
 <p class="note wide">指紋相符代表與原始模型相同，不代表模型是安全的。在降低精度的副本中，可能漏掉非常小的修改。</p></section>
 <section class="dark"><h2>指紋經過簽章保存</h2><p class="lead">AIBOM-N 把每個神經元的指紋寫入帳本，並由發行者簽章。若有人連指紋也一起竄改，會立刻被發現。</p>
-<div class="btns"><a class="act" href="../../../zh-tw/aibom-n/index.html">查看 AIBOM-N</a><a class="act line" href="../../../zh-tw/lessons/design-and-learn/index.html">第 7 課</a><a class="act line" href="../../../zh-tw/lessons/neuron/index.html">從第 1 課重新開始</a></div></section>
+<div class="btns"><a class="act" href="../../../zh-tw/aibom-n/index.html">查看 AIBOM-N</a><a class="act line" href="../../../zh-tw/lessons/design-and-learn/index.html">第 7 課</a><a class="act line" href="../../../zh-tw/lessons/transplant/index.html">第 9 課：模型移植</a></div></section>
 
 </main>
 <footer>里爾兄弟股份有限公司 · AGI Lab</footer>

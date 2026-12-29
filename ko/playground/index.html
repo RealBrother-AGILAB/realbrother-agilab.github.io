@@ -149,7 +149,7 @@ h1[j] = g·h1[j] + (1−g)·tanh(e^α · p[j] / τ)
 h2[j] = g·h2[j] + (1−g)·tanh(e^α · Σ h1[i]·W2[i][j] / τ)
 score[k] = Σ h2[i]·W3[i][k] + b[k]</pre>
 </section>
-<section><h2>이 뉴런이 궁금하면 레슨으로</h2><p class="lead">알파 뉴런의 작동 원리와 모델 지문을 여덟 개의 레슨으로 만져 보며 배웁니다.</p><div class="btns"><a class="act" href="../../ko/lessons/index.html">레슨 목록</a></div></section>
+<section><h2>이 뉴런이 궁금하면 레슨으로</h2><p class="lead">알파 뉴런의 작동 원리와 모델 지문, 모델 이식, 기억을 열 개의 레슨으로 만져 보며 배웁니다.</p><div class="btns"><a class="act" href="../../ko/lessons/index.html">레슨 목록</a></div></section>
 <section><h2>비교 조건과 출처</h2><div class="cols"><div><h3>같은 크기</h3><p>AI 플레이어는 모두 입력 600개, 뉴런 32개씩 두 층, 출력 6개입니다.</p></div><div><h3>Astra</h3><p>OpenAI의 GPT-6 Astra가 답변 한 번으로 쓴 신경망입니다. 만드는 조건이 CoA와 다르니 참고로 보세요. 공개한 연구자들이 원래 게임에서 잰 점수는 517점입니다.</p><p><a href="https://github.com/RikiyaT/lm_understand-logs">가중치 출처</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div><div><h3>게임 엔진</h3><p>규칙과 엔진은 AGI Lab이 새로 만들었습니다. CoA와 Astra의 가중치는 규칙이 비슷한 MinAtar의 벽돌 깨기에 맞춰 만든 것이고, 점수는 이 게임에서 쟀습니다.</p><p><a href="../../playground/engine/brick-engine.js">엔진 소스</a></p></div></div></section>
 
 </main>

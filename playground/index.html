@@ -149,7 +149,7 @@ h1[j] = g·h1[j] + (1−g)·tanh(e^α · p[j] / τ)
 h2[j] = g·h2[j] + (1−g)·tanh(e^α · Σ h1[i]·W2[i][j] / τ)
 score[k] = Σ h2[i]·W3[i][k] + b[k]</pre>
 </section>
-<section><h2>Curious how these neurons work? See the lessons</h2><p class="lead">Seven hands-on lessons on how the Alpha Neuron works.</p><div class="btns"><a class="act" href="../lessons/index.html">All lessons</a></div></section>
+<section><h2>Curious how these neurons work? See the lessons</h2><p class="lead">Eight hands-on lessons on the Alpha Neuron and model fingerprints.</p><div class="btns"><a class="act" href="../lessons/index.html">All lessons</a></div></section>
 <section><h2>Comparison and sources</h2><div class="cols"><div><h3>Same size</h3><p>All the AI players have 600 inputs, two layers of 32 neurons and 6 outputs.</p></div><div><h3>Astra</h3><p>A network that OpenAI's GPT-6 Astra wrote in a single reply. It was made under different conditions from CoA, so treat it as a reference. The researchers who released it report a score of 517 on the original game.</p><p><a href="https://github.com/RikiyaT/lm_understand-logs">Source of the weights</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div><div><h3>Game engine</h3><p>AGI Lab wrote the rules and the engine from scratch. The weights of CoA and Astra were made for the brick game in MinAtar, which has similar rules. The scores were measured on this game.</p><p><a href="../playground/engine/brick-engine.js">Engine source</a></p></div></div></section>
 
 </main>

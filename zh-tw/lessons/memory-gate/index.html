@@ -119,7 +119,7 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 </section>
 <section class="tint"><div class="two"><div><h2>該記住多少</h2><p>位置精確時，只要記一點就夠。抖動越大，就得記得越久才能抵銷。記得太久，球反彈後仍會答出舊的方向。</p><p class="note">由本頁即時計算，每點 6,000 步。</p></div><canvas id="curve" role="img" aria-label="不同閘門數值的答對比例曲線，比較無抖動、少許與很多。"></canvas></div></section>
 <section><h2>打磚塊的記憶神經元</h2><p class="lead">遊樂場裡的「CoA 記憶」同樣看不到球的上一個位置，由 2 個記憶神經元找回方向。</p>
-<table><tbody><tr><th scope="row">CoA 記憶，閘門開啟</th><td>565 分</td><td>閘門 g 為 0.01。遊戲中球的位置沒有抖動，這樣就夠了。</td></tr><tr><th scope="row">閘門關到 0</th><td>1.0 分</td><td>其他權重一個也沒有改。</td></tr><tr><th scope="row">沒有記憶神經元的 CoA</th><td>0.6 分</td><td>以相同條件遮住上一個位置。</td></tr></tbody></table><p class="note wide">皆為 1,000 局的平均。</p>
+<table><tbody><tr><th scope="row">CoA 記憶，閘門開啟</th><td>566 分</td><td>閘門 g 為 0.01。遊戲中球的位置沒有抖動，這樣就夠了。</td></tr><tr><th scope="row">閘門關到 0</th><td>1.4 分</td><td>其他權重一個也沒有改。</td></tr><tr><th scope="row">沒有記憶神經元的 CoA</th><td>1.7 分</td><td>以相同條件遮住上一個位置。</td></tr></tbody></table><p class="note wide">皆為 1,000 局的平均。</p>
 <div class="btns"><a class="act" href="../../../zh-tw/lessons/design-and-learn/index.html">下一課：先設計，再學習</a><a class="act line" href="../../../zh-tw/playground/index.html">到遊樂場看「CoA 記憶」</a><a class="act line" href="../../../zh-tw/lessons/self-harden/index.html">第 5 課</a></div></section>
 <section class="dark"><h2>記憶神經元的計算</h2><p class="lead">阿爾法神經元不會直接採用新的值，而是與上一個值混合。g 是保留上一個值的比例，為 0 時就沒有記憶。</p>
 <pre tabindex="0">c         = tanh(e^α · w · x / τ)                 (now)

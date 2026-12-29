@@ -119,7 +119,7 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 </section>
 <section class="tint"><div class="two"><div><h2>얼마나 기억해야 할까</h2><p>위치가 정확하면 조금만 기억해도 됩니다. 위치가 흔들릴수록 더 오래 기억해야 흔들림이 가려집니다. 너무 오래 기억하면 공이 튕긴 뒤에도 옛 방향을 답합니다.</p><p class="note">이 페이지에서 6,000걸음씩 돌려 계산한 값입니다.</p></div><canvas id="curve" role="img" aria-label="게이트 값에 따른 정답 비율 곡선. 흔들림이 없을 때, 조금일 때, 많을 때를 비교합니다."></canvas></div></section>
 <section><h2>벽돌 깨기의 기억 뉴런</h2><p class="lead">플레이그라운드의 'CoA 기억'도 공의 직전 위치를 보지 못합니다. 기억 뉴런 2개가 방향을 되찾아 줍니다.</p>
-<table><tbody><tr><th scope="row">게이트를 연 CoA 기억</th><td>565점</td><td>게이트 g는 0.01입니다. 게임 속 공의 위치에는 흔들림이 없어 이만큼이면 됩니다.</td></tr><tr><th scope="row">게이트를 0으로 닫으면</th><td>1.0점</td><td>다른 가중치는 하나도 바꾸지 않았습니다.</td></tr><tr><th scope="row">기억 뉴런이 없는 CoA</th><td>0.6점</td><td>같은 조건으로 직전 위치를 가렸습니다.</td></tr></tbody></table><p class="note wide">모두 1,000판의 평균입니다.</p>
+<table><tbody><tr><th scope="row">게이트를 연 CoA 기억</th><td>566점</td><td>게이트 g는 0.01입니다. 게임 속 공의 위치에는 흔들림이 없어 이만큼이면 됩니다.</td></tr><tr><th scope="row">게이트를 0으로 닫으면</th><td>1.4점</td><td>다른 가중치는 하나도 바꾸지 않았습니다.</td></tr><tr><th scope="row">기억 뉴런이 없는 CoA</th><td>1.7점</td><td>같은 조건으로 직전 위치를 가렸습니다.</td></tr></tbody></table><p class="note wide">모두 1,000판의 평균입니다.</p>
 <div class="btns"><a class="act" href="../../../ko/lessons/design-and-learn/index.html">다음: 설계하고, 배우게 하기</a><a class="act line" href="../../../ko/playground/index.html">플레이그라운드에서 'CoA 기억' 보기</a><a class="act line" href="../../../ko/lessons/self-harden/index.html">레슨 5</a></div></section>
 <section class="dark"><h2>기억 뉴런의 계산</h2><p class="lead">알파 뉴런은 새 값을 그대로 쓰지 않고, 지난 값과 섞습니다. g는 지난 값을 남기는 몫입니다. g가 0이면 기억이 없습니다.</p>
 <pre tabindex="0">c         = tanh(e^α · w · x / τ)                 (now)

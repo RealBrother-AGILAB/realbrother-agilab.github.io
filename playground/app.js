@@ -5,32 +5,30 @@ let seed=2718;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,j=a=>(rnd(
 /* run a frame loop only while the element is on screen */
 const loop=(node,fn)=>{let on=false,last=0;const f=t=>{if(!on)return;fn(t,Math.min(100,t-last||16));last=t;requestAnimationFrame(f)};const io=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(f)}else if(!v)on=false});io.observe(node)};
 const fit=c=>{const r=Math.min(2,devicePixelRatio||1),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return r};
-/* CoA Playground. (c) Real Brother Inc. / AGI Lab.
-   The game rules live in engine/breakout-engine.js (GPL-3.0), a separate worker program.
-   This file only exchanges messages with it: actions out, observations back. */
+/* CoA Brick Breaker. (c) Real Brother Inc. / AGI Lab.
+   The game rules live in engine/brick-engine.js, which runs as a separate worker: actions out, positions back. */
 class Engine{
-  constructor(n){this.q=[];this.w=new Worker(BASE+'engine/breakout-engine.js');
+  constructor(n){this.q=[];this.w=new Worker(BASE+'engine/brick-engine.js');
     this.w.onmessage=e=>{const f=this.q.shift();Object.assign(this,e.data);if(f)f()};
     this.w.onerror=()=>{$('msg').textContent=TXT.fail};
-    this.obs=new Uint8Array(n*400);this.score=new Int32Array(n);this.t=new Int32Array(n);this.term=new Uint8Array(n);this.done=new Uint8Array(n);this.ready=this.call({op:'init',n})}
+    this.at=new Int8Array(n*5);this.wall=new Uint8Array(n*30);this.score=new Int32Array(n);this.t=new Int32Array(n);this.over=new Uint8Array(n);this.done=new Uint8Array(n);this.ready=this.call({op:'init',n})}
   call(m){return this.closed?Promise.resolve():new Promise(r=>{this.q.push(r);this.w.postMessage(m)})}
   reset(i){return this.call({op:'reset',i})}
-  step(acts){return this.call({op:'step',acts})}
-  /* 10x10x4 observation -> indices of the active inputs (cell*6+channel) */
-  active(i,noTrail){const o=this.obs,b=i*400,r=[];let pos=0,ball=0,trail=0;
-    for(let c=0;c<100;c++){const k=b+c*4;if(o[k])pos=c-90;if(o[k+1])ball=c;if(o[k+2])trail=c}
-    r.push((90+pos)*6);for(let c=0;c<100;c++)if(o[b+c*4+3])r.push(c*6+2);r.push(ball*6+3);if(!noTrail)r.push(trail*6+4);return r}
+  /* the networks have six outputs; 1 is left, 3 is right, the rest mean stay */
+  step(acts){return this.call({op:'step',acts:Int8Array.from(acts,a=>a===1?-1:a===3?1:0)})}
+  active(i,noTrail){return inputs(this.at.subarray(i*5,i*5+5),this.wall.subarray(i*30,i*30+30),noTrail)}
   close(){this.closed=true;this.w.terminate();for(const f of this.q)f();this.q=[]}
 }
 /* one game, as the screen needs it */
-const env={c:new Engine(1),br:new Uint8Array(100),pos:4,bx:0,by:3,lx:0,ly:3,score:0,t:0,term:false,ready:false,
-  sync(){const o=this.c.obs;for(let c=0;c<100;c++){const k=c*4;if(o[k])this.pos=c-90;if(o[k+1]){this.bx=c%10;this.by=c/10|0}if(o[k+2]){this.lx=c%10;this.ly=c/10|0}this.br[c]=o[k+3]}
-    this.score=this.c.score[0];this.t=this.c.t[0];this.term=!!this.c.term[0];this.ready=true},
+const env={c:new Engine(1),br:new Uint8Array(100),pos:5,bx:0,by:5,lx:0,ly:5,score:0,t:0,term:false,ready:false,
+  sync(){const c=this.c;[this.pos,this.bx,this.by,this.lx,this.ly]=c.at;this.br.fill(0);this.br.set(c.wall,10);this.score=c.score[0];this.t=c.t[0];this.term=!!c.over[0];this.ready=true},
   reset(){this.ready=false;return this.c.reset(0).then(()=>this.sync())},
   step(a){this.ready=false;return this.c.step([a]).then(()=>this.sync())}};
 env.c.ready.then(()=>env.sync());
 
 /* ---- networks: 600 inputs, 32 + 32 neurons, 6 outputs ---- */
+/* positions and bricks -> indices of the active inputs (cell*6+channel) */
+const inputs=(at,wall,noTrail)=>{const r=[(90+at[0])*6];for(let c=0;c<30;c++)if(wall[c])r.push((c+10)*6+2);r.push((at[2]*10+at[1])*6+3);if(!noTrail)r.push((at[4]*10+at[3])*6+4);return r};
 const AIM=/^[FR][+-]\d$/,MEM=/^[IM][CR]$/,noMask=()=>({a:new Uint8Array(32),b:new Uint8Array(32)});
 const sparse=(list,f)=>{const W=Array.from({length:600},()=>[]);for(const [i,j,v] of list)W[i].push(j,f?f(j,v):v);return W};
 /* second and third layers have few links, so add up only those */
@@ -82,7 +80,7 @@ function learnNet(s,k){
     end(score,lost){for(const d of q)learnUpdate(d,score-d.r0-(lost?LOSS:0));q=[]}}}
 const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
 function learnDone(score){L.games++;L.cur.push(score);if(L.cur.length>=100){L.blocks.push(mean(L.cur));L.cur=[];store()}}
-const KEY='coa-playground-learn-v1';
+const KEY='coa-playground-learn-v2';
 function store(){try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.th){const num=a=>Array.isArray(a)&&a.every(Number.isFinite);
   for(const a of ALIST){if(num(d.th[a.sl])&&d.th[a.sl].length===31)L.th[a.sl]=d.th[a.sl];if(Number.isFinite(d.base?.[a.sl]))L.base[a.sl]=d.base[a.sl]}
@@ -95,7 +93,9 @@ const frozen=m=>({a:mask[m].a.slice(),b:mask[m].b.slice()}); /* a copy, so chang
 const heal=m=>{spec[m]=fresh(m);mask[m]=noMask();hurt[m]='';nets[m]=make(m)};AI.forEach(heal);
 let mode='coa',ai='coa',speed=1,run=!calm,hist=[],held=0,acc=0,last=0,over=0,busy=false,first=true;
 const SPEED=[6,24,100,2000],blind=m=>m==='bk3';
-function choose(){const net=nets[mode];return sample(mode==='learn'?net.fwd(env.c.active(0),true,env.t,env.score):net.fwd(env.c.active(0,blind(mode))))}
+/* what the network saw when it last chose, so the memory reading is compared with the same moment */
+let seen=env;
+function choose(){const net=nets[mode];seen={bx:env.bx,by:env.by,lx:env.lx,ly:env.ly};return sample(mode==='learn'?net.fwd(env.c.active(0),true,env.t,env.score):net.fwd(env.c.active(0,blind(mode))))}
 function finish(lost){hist.push(env.score);if(mode==='learn'){nets.learn.end(env.score,lost);learnDone(env.score);learnUI()}}
 function newGame(){over=0;for(const m of AI)nets[m].reset();return env.reset()}
 async function pump(n){busy=true;const t0=performance.now();
@@ -133,7 +133,7 @@ function drawNet(){const q=fit(nv),l=layout(),net=nets[ai],k=mask[ai],live=mode!
   nx.font='14px system-ui,sans-serif';nx.textBaseline='alphabetic';nx.fillStyle='#454a52';for(const [t,y] of l.labels)nx.fillText(t,2,y);
   nx.textBaseline='middle';nx.font='600 16px system-ui,sans-serif';for(const o of l.out){const on=live&&o.k===act;nx.fillStyle=on?HOT:'#8a919c';nx.beginPath();nx.arc(o.x,o.y,on?6:4,0,7);nx.fill();nx.fillStyle=on?INK:'#6b717b';nx.fillText(o.t,o.x+13,o.y)}
   let s=live?TXT.on.replace('#',Array.from(h1).filter(v=>v>0).length):'';
-  if(mode==='bk3'){const n=DATA.bk3.n1,v=x=>h1[n.indexOf(x)],arw=(d,r)=>d?(r?'↘':'↙'):(r?'↗':'↖'),py=env.ly===8?9:env.ly,px=env.lx===0?-1:env.lx===9?10:env.lx;s=TXT.mem.replace('#',arw(v('IR')>v('MR'),v('IC')>v('MC'))).replace('%',arw(env.by-py>=0,env.bx-px>0))}
+  if(mode==='bk3'){const n=DATA.bk3.n1,v=x=>h1[n.indexOf(x)],arw=(d,r)=>d?(r?'↘':'↙'):(r?'↗':'↖'),e=seen,py=e.ly===8?9:e.ly,px=e.lx===0?-1:e.lx===9?10:e.lx;s=TXT.mem.replace('#',arw(v('IR')>v('MR'),v('IC')>v('MC'))).replace('%',arw(e.by-py>=0,e.bx-px>0))}
   $('nread').textContent=s}
 const near=e=>{const b=nv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,l=layout();let best=null,d=17;[[l.one,'a'],[l.two,'b']].forEach(([a,w])=>a.forEach((n,j)=>{const q=Math.hypot(n.x-x,n.y-y);if(q<d){d=q;best=[w,j]}}));return best};
 nv.addEventListener('pointermove',e=>nv.style.cursor=near(e)?'pointer':'default');
@@ -163,14 +163,14 @@ $('cut').onclick=()=>{const s=spec[ai],w1=s.w1.filter(()=>Math.random()>=.2);spe
 $('heal').onclick=()=>{heal(ai);hurtUI()};
 
 /* ---- measure 100 games ---- */
-const REF=[['coa',682],['coa0',584],['bk3',565],['astra',505]];let runs=[];
+const REF=[['coa',690],['coa0',586],['bk3',566],['astra',495]];let runs=[];
 function bars(){const mx=Math.max(700,...runs.map(r=>r[1])),row=(n,v,c)=>`<div><span>${n}</span><b>${v.toFixed(0)}</b><i style="width:${Math.max(.4,100*v/mx)}%;background:${c}"></i></div>`;
   $('bars').innerHTML=(runs.length?`<p>${TXT.yours}</p>`+runs.map(r=>row(r[0],r[1],HOT)).join(''):'')+`<p>${TXT.ref}</p>`+REF.map(([m,v])=>row(TXT.name[m],v,m==='astra'?'#9aa1ab':BLUE)).join('')}
 $('bench').onclick=async()=>{const m=ai,N=100,K=N,sc=[],B=new Engine(K),bad=count()||hurt[m],km=frozen(m),ns=Array.from({length:K},()=>make(m,km));benching=true;sync();
   const label=TXT.name[m]+(m==='learn'?` (${TXT.gamesn.replace('#',L.games.toLocaleString())})`:'')+(bad?' · '+TXT.broken:'');
   await B.ready;let t0=performance.now();
   while(sc.length<N){const acts=new Int8Array(K);for(let i=0;i<K;i++)if(!B.done[i])acts[i]=sample(ns[i].fwd(B.active(i,blind(m))));await B.step(acts);
-    for(let i=0;i<K;i++){if(B.done[i]||!(B.term[i]||B.t[i]>=10000))continue;sc.push(B.score[i]);B.done[i]=1}
+    for(let i=0;i<K;i++){if(B.done[i]||!(B.over[i]||B.t[i]>=10000))continue;sc.push(B.score[i]);B.done[i]=1}
     if(performance.now()-t0>25){$('prog').style.width=Math.max(sc.length,100*Math.max(...B.t)/10000)+'%';await new Promise(r=>setTimeout(r,0));t0=performance.now()}}
   B.close();$('prog').style.width='0';runs.unshift([label,mean(sc)]);runs=runs.slice(0,5);benching=false;bars();sync()};
 
@@ -190,7 +190,7 @@ let fast=false;
 $('learn').onclick=async()=>{fast=!fast;$('learn').textContent=fast?TXT.stop:TXT.start;if(!fast)return;
   const K=50,B=new Engine(K),ns=Array.from({length:K},()=>make('learn')),acts=new Int8Array(K),tp=new Int32Array(K);await B.ready;let t0=performance.now(),shown=0;
   while(fast){for(let i=0;i<K;i++){tp[i]=B.t[i];acts[i]=sample(ns[i].fwd(B.active(i),true,B.t[i],B.score[i]))}await B.step(acts);
-    for(let i=0;i<K;i++){ns[i].after(tp[i],B.score[i]);if(B.term[i]||B.t[i]>=10000){ns[i].end(B.score[i],!!B.term[i]);learnDone(B.score[i]);await B.reset(i);ns[i].reset()}}
+    for(let i=0;i<K;i++){ns[i].after(tp[i],B.score[i]);if(B.over[i]||B.t[i]>=10000){ns[i].end(B.score[i],!!B.over[i]);learnDone(B.score[i]);await B.reset(i);ns[i].reset()}}
     const t=performance.now();if(t-t0>30){if(t-shown>400){shown=t;learnUI()}await new Promise(r=>setTimeout(r,0));t0=performance.now()}}
   B.close();store();learnUI()};
 $('forget').onclick=()=>{learnReset();store();nets.learn.reset();learnUI()};

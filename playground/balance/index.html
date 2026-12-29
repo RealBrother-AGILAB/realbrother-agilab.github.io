@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balance a pole with CoA | AGI Lab</title>
+<meta name="description" content="Seven Alpha Neurons keep a pole upright in rising wind. Push the pole, then try it yourself.">
+<meta property="og:title" content="Balance a pole with CoA | AGI Lab"><meta property="og:description" content="Seven Alpha Neurons keep a pole upright in rising wind. Push the pole, then try it yourself."><meta property="og:type" content="website"><meta property="og:url" content="https://realbrother-agilab.github.io/playground/balance/">
+<link rel="canonical" href="https://realbrother-agilab.github.io/playground/balance/"><link rel="alternate" hreflang="en" href="https://realbrother-agilab.github.io/playground/balance/"><link rel="alternate" hreflang="ko" href="https://realbrother-agilab.github.io/ko/playground/balance/"><link rel="alternate" hreflang="zh-Hant" href="https://realbrother-agilab.github.io/zh-tw/playground/balance/"><link rel="alternate" hreflang="zh-Hans" href="https://realbrother-agilab.github.io/zh-cn/playground/balance/"><link rel="alternate" hreflang="x-default" href="https://realbrother-agilab.github.io/playground/balance/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 8h16' stroke='%237a4a98' stroke-width='2'/%3E%3Crect x='1' y='4' width='6' height='8' rx='3' fill='%231f5f9f'/%3E%3Crect x='9' y='4' width='6' height='8' rx='3' fill='%231f5f9f'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#17181b;--soft:#565b64;--line:#cfd3d9;--pale:#e9ecf0;--blue:#1f5f9f;--violet:#7a4a98;--hot:#f0561d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Inter","Segoe UI",system-ui,sans-serif;word-break:normal;overflow-wrap:break-word;overflow-x:clip}
+header,section,footer,.over{padding-inline:max(20px,5vw,calc((100vw - 1240px)/2))}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+p{margin:0;max-width:36em}
+button{font:inherit;color:inherit;cursor:pointer}
+.act{background:var(--ink);color:#fff;border:0;border-radius:3px;min-height:48px;padding:8px 22px;font-weight:600;transition:background .15s,transform .1s}.act:hover{background:var(--hot)}.act:active{transform:scale(.97)}
+.txt{background:none;border:0;min-height:44px;padding:6px 0;text-decoration:underline;text-underline-offset:5px}
+.hero{position:relative;height:clamp(560px,calc(98svh - 104px),840px);background:linear-gradient(#fdfdfe 20%,#d9dee5);overflow:hidden;display:flex;flex-direction:column}
+#cell{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#cell:active{cursor:grabbing}
+.hero>:not(canvas){position:relative;pointer-events:none}.hero a,.hero button{pointer-events:auto}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-block:20px}
+header strong{font-size:19px}header>span{color:var(--soft);font-size:15px;margin-right:auto}
+.lang{display:flex;gap:16px;font-size:15px}.lang>*{padding:6px 0}.lang b{font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 60px;align-items:end;padding-top:clamp(14px,3.5vh,44px)}
+h1{font-size:clamp(36px,5vw,64px);line-height:1.16;font-weight:650;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.top p+p{margin-top:8px}
+.ctl{padding-block:14px;min-height:104px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.ctl p{flex:0 1 25em;font-size:16px}
+.trace:has(>:empty){visibility:hidden}.trace{margin-left:auto;font-size:14px;color:#454a52;width:230px}
+#trace{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:68px;margin-bottom:6px}#trace i{display:block;height:5px;background:#9aa1ab;transition:width .3s}#trace i:last-child{background:var(--hot)}
+section{padding-block:clamp(52px,7vw,104px)}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:26px clamp(28px,5vw,72px);align-items:center}
+.two.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.two.flip>:first-child{order:2}
+.tint{background:var(--pale)}
+h2{font-size:clamp(27px,3vw,38px);line-height:1.25;font-weight:650;letter-spacing:-.015em;margin:0 0 14px}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+.steps{display:grid;margin:24px 0 8px;border-top:1px solid var(--line)}
+.steps button{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:52px;color:var(--soft);position:relative}
+.steps b{font-weight:600}.steps span{font-size:15px;line-height:1.5}
+.steps [aria-current]{color:var(--ink)}.steps [aria-current]::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--hot);transform-origin:left}
+.auto .steps [aria-current]::after{animation:run var(--beat) linear}@keyframes run{from{transform:scaleX(0)}}
+.links{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+#field{display:block;width:100%;aspect-ratio:8/5.6;touch-action:manipulation;cursor:pointer}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:3px;margin-top:24px}.seg button{background:none;border:0;min-height:46px;padding:6px 24px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#stack{display:block;width:100%;height:auto}#stack g{transition:transform .8s cubic-bezier(.6,0,.2,1),opacity .6s}#stack text{font-size:19px;fill:var(--ink)}
+.is-orig .co{transform:translate(190px,95px);opacity:0}.is-new .at{transform:translate(-190px,-95px);opacity:0}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin-top:26px}.big span{white-space:pre-line}.big b{font-size:clamp(64px,9vw,124px);line-height:1;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:2.35em}
+#plot{display:block;width:100%;height:280px;touch-action:pan-y;cursor:ew-resize}#plot text{font-size:15px;fill:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:ew-resize}
+input::-webkit-slider-runnable-track{height:2px;background:var(--ink)}input::-moz-range-track{height:2px;background:var(--ink)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:var(--hot);border:4px solid #fff;box-shadow:0 1px 5px #0006}input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--hot);border:4px solid #fff;box-shadow:0 1px 5px #0006}
+table{border-collapse:collapse;width:100%;margin-top:22px}
+th,td{text-align:left;vertical-align:baseline;padding:17px 24px 17px 0;border-top:1px solid var(--line);font-weight:400}
+td:nth-child(2){font-size:clamp(28px,3vw,38px);line-height:1.2;font-weight:650;letter-spacing:-.02em;white-space:nowrap}td:last-child{color:var(--soft)}th{width:22%}td:nth-child(2){width:24%}
+.dark{background:var(--ink);color:#f2f3f5}.dark a{color:#9cc6ee}.dark .note{color:#b4bac3}.dark .act{background:#f2f3f5;color:var(--ink)}.dark .act:hover{background:var(--hot);color:#fff}
+.head{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+#map{display:block;width:100%;height:clamp(230px,30vw,400px);margin-top:28px;cursor:crosshair;touch-action:pan-y}
+.read{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:12px;font-variant-numeric:tabular-nums;min-height:1.7em}.read b{color:#ff8a57;margin-left:auto}
+.mail{font-size:clamp(21px,3vw,34px);font-weight:600;letter-spacing:-.01em}
+footer{padding-block:0 36px;color:var(--soft);font-size:15px}
+.nogl #cell,.nogl+.ctl{display:none}.nogl{height:auto;padding-bottom:60px}
+@media(max-width:860px){.two,.two.flip{grid-template-columns:minmax(0,1fr)}.two.flip>:first-child{order:0}.top{grid-template-columns:minmax(0,1fr)}.hero{height:auto;min-height:calc(100svh - 150px)}#cell{position:static;order:9;flex:1 0 300px;height:300px;max-height:110vw}}
+@media(max-width:620px){body{font-size:16px}header>span{width:100%;order:3}header strong{margin-right:auto}.lang{gap:12px;font-size:14px}.trace{margin-left:0;width:100%}#trace{height:41px}.ctl{gap:10px 20px;padding-block:14px}.steps button{grid-template-columns:6.4em minmax(0,1fr)}
+#stack text{font-size:26px}#plot{height:230px}tr{display:block;padding:14px 0;border-top:1px solid var(--line)}th,td{display:block;border:0;padding:0;width:auto!important}.read b{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
+.nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px;margin-right:auto;margin-left:14px}.nav a{color:inherit;text-decoration:none;padding:6px 0}.nav a:hover,.nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+header strong a{color:inherit;text-decoration:none}header>span{margin-right:0}
+.head1{padding-block:clamp(30px,4.5vw,64px) clamp(48px,6vw,88px)}.head1 h1{font-size:clamp(33px,4.2vw,54px);margin-bottom:18px}
+.dark header a,.dark .lang a{color:inherit}.dark header>span{color:#b4bac3}
+.wide{max-width:none}.lead{font-size:18px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.btns a{display:inline-flex;align-items:center;text-decoration:none}.act.line{background:none;box-shadow:inset 0 0 0 1px currentColor;color:inherit}.dark .act.line{color:#f2f3f5}.btns a.act:not(.line){color:#fff}.dark .btns a.act:not(.line){color:var(--ink)}
+canvas.fig{display:block;width:100%}
+.cmp td{font-size:17px!important;font-weight:400!important;letter-spacing:0!important;line-height:1.6!important;white-space:normal!important;width:auto!important;color:var(--soft)}.cmp td:last-child{color:var(--ink);font-weight:600!important}.cmp thead th{border:0;padding-block:0 10px;font-size:15px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:30px 36px;margin-top:28px}.cols>*{border-top:2px solid currentColor;padding-top:14px}.cols h3,dt{font-size:20px;line-height:1.4;font-weight:600;margin:0 0 6px}.cols p,dd{margin:0;color:var(--soft)}.dark .cols p,.dark dd{color:#c9ced6}.cols small{display:block;margin-top:10px;font-size:15px;color:var(--blue);font-weight:600}
+dl{margin:22px 0 0;display:grid;gap:18px}
+.scroll,pre{overflow-x:auto}.led td{font-size:16px!important;font-weight:400!important;letter-spacing:0!important;width:auto!important;padding-block:12px;color:inherit}.led th{width:auto;font-size:15px;color:var(--soft);padding-block:0 10px;border:0}.led .num{text-align:right;font-variant-numeric:tabular-nums}
+pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;font:14.5px/1.8 Consolas,"SF Mono",Menlo,monospace}code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.93em;overflow-wrap:anywhere}
+.slots{display:grid;gap:4px;font-variant-numeric:tabular-nums}.slots>div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.4em 5.6em;gap:12px;align-items:center;font-size:15px}.slots span{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.slots span button{border:0;min-height:34px;padding:0;font-size:13px;color:#fff;transition:background .3s}.slots code{font-size:15px}.slots .bad{color:#c73f0c;font-weight:600}
+.info td{font-size:17px!important;font-weight:400!important;letter-spacing:0!important;white-space:normal!important;width:auto!important;color:var(--ink);line-height:1.6!important;padding-block:13px}.info th{padding-block:13px}
+.count{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:10px;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.nav{order:4;width:100%;margin-left:0}}
+@media(max-width:620px){.ctl .txt{order:3}.led tr{display:table-row}.led td,.led th{display:table-cell;padding:10px 14px 10px 0;border-top:1px solid var(--line);font-size:14px!important}.cmp thead{display:none}.cmp td::before{content:attr(data-l) ": ";font-weight:400;color:var(--soft)}.slots>div{grid-template-columns:minmax(0,1fr) 5.4em;gap:4px 10px;padding-bottom:6px}.slots>div>b{display:none}.slots>div>em{grid-column:1/-1}.slots span button{min-height:30px;font-size:12px;letter-spacing:-.03em}}
+.slots em{font-style:normal}.slots>div>em:empty{display:none}
+#heads{height:clamp(260px,37vw,480px);margin-top:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center;margin-top:12px;font-variant-numeric:tabular-nums}.pair b{font-size:19px}
+@media(max-width:620px){#heads{height:470px}.pair{font-size:15px}}
+.slots span button{white-space:nowrap}.led td{white-space:normal!important}
+@media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
+@media(max-width:620px){.nav{gap:0 15px;font-size:15px}}
+@media(min-width:861px) and (max-width:1200px){.nav{gap:0 15px;font-size:15px}.lang{gap:11px;font-size:14px}header>span{font-size:14px}header{gap:4px 10px}}
+.pick{display:inline-flex;flex-wrap:wrap;gap:8px;margin-top:26px}.pick button{background:none;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:3px;min-height:44px;padding:6px 16px}.pick button:hover{box-shadow:inset 0 0 0 1px var(--ink)}.pick [aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.pick.small{margin:0;gap:6px}.pick.small button{padding:6px 12px;font-size:15px;min-width:46px}
+.say{margin-top:14px;max-width:none;min-height:1.65em;color:var(--soft)}
+.stage{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:26px clamp(28px,5vw,72px);margin-top:20px;align-items:start}
+#game{display:block;width:100%;aspect-ratio:1;box-shadow:0 0 0 1px var(--line)}
+#net{display:block;width:100%;height:500px}#nread{margin-top:8px;min-height:1.65em;font-variant-numeric:tabular-nums;max-width:none}#nread+.note{margin-top:2px}
+.hud{display:flex;flex-wrap:wrap;gap:6px 34px;margin-top:14px}.hud span{display:block;font-size:15px;color:var(--soft)}.hud b{display:block;font-size:30px;line-height:1.2;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:2.6em}
+.row{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:12px}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pad[hidden]{display:none}.pad button{min-height:64px;font-size:24px;border:0;border-radius:3px;background:var(--pale);touch-action:none;user-select:none;-webkit-user-select:none}.pad button:active{background:var(--hot);color:#fff}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px}
+#state{font-weight:600;font-size:18px}#state.hot{color:#c73f0c}.act:disabled{background:#8a919c;cursor:default}.act.line:disabled{background:none;color:#8a919c}
+.prog{height:3px;background:var(--line);margin:16px 0 4px}.prog i{display:block;height:100%;width:0;background:var(--hot)}
+.bars p{font-size:15px;color:var(--soft);margin:16px 0 4px;max-width:none}.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:9px 0}.bars b{font-weight:650;font-variant-numeric:tabular-nums}.bars i{grid-column:1/-1;height:9px}
+.pickn{margin-top:26px}select{font:inherit;color:inherit;background:#fff;border:1px solid var(--ink);border-radius:3px;min-height:46px;padding:6px 12px;max-width:100%}select:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 30px;margin-top:20px}.grids h3{font-size:16px;font-weight:600;margin:0 0 8px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;background:var(--line);padding:2px}.cells span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cells .path{outline:2px solid var(--ink);outline-offset:-2px}
+.live{margin-top:34px}#chart{display:block;width:100%;height:230px}
+.pg+section .two{align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}#game{max-width:500px}}
+@media(max-width:620px){.pick:not(.small){display:grid;grid-template-columns:1fr 1fr}.pick:not(.small) button{padding:6px 8px}#net{height:470px}.hud b{font-size:26px}}
+.tabs,.tabs>span{display:flex;flex-wrap:wrap;gap:4px 30px}.tabs{margin-top:28px;border-bottom:1px solid var(--line)}.tabs a,.tabs button,.tabs b{background:none;border:0;color:var(--ink);text-decoration:none;padding:12px 0;font-size:18px;font-weight:400;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs a:hover,.tabs button:hover{border-color:var(--line)}.tabs [aria-pressed=true],.tabs b{font-weight:650;border-color:var(--hot)}
+.how{margin-top:18px;max-width:46em;min-height:3.3em}.stage>div>.pick{margin:0 0 14px}.stage>div>.say{margin:0 0 10px;min-height:44px;display:flex;align-items:center}
+.pad5{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:". u ." "l f r" ". d .";gap:8px;margin-top:12px;max-width:360px}.pad5[hidden]{display:none}.pad5 button{min-height:58px;font-size:22px;border:0;border-radius:3px;background:var(--pale);touch-action:none;user-select:none;-webkit-user-select:none}.pad5 button:active{background:var(--hot);color:#fff}#k2{grid-area:u}#k1{grid-area:l}#k5{grid-area:f}#k3{grid-area:r}#k4{grid-area:d}
+.g3{max-width:680px}[hidden]{display:none!important}
+.stage.pole{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.say2{font-size:20px;font-weight:650;min-height:1.65em;margin:6px 0 8px;max-width:none}
+#scene{display:block;width:100%;aspect-ratio:60/31;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pole .row span{font-size:15px;color:var(--soft);min-width:5em}.stage .row .act{min-height:44px}
+.h7{font-size:21px;margin:0}.h7+.note{margin:2px 0 10px}.cells7{border-top:1px solid var(--line)}.cells7 button{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:0;min-height:54px}.cells7 span{font-size:16px;line-height:1.35}.cells7 canvas{display:block;width:100%;height:46px}.cells7 button:hover{background:var(--pale)}.cells7 [aria-pressed=false] span{color:#6b717b;text-decoration:line-through}
+.pole #state{margin-top:14px;min-height:3.3em}#heal:disabled{color:#8a919c;cursor:default;text-decoration:none}
+@media(max-width:860px){.stage.pole{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#scene{margin-inline:-12px;width:calc(100% + 24px)}.say2{min-height:3.3em}.hud b{min-width:2.2em}.pole .row span{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><strong><a href="../../index.html">AGI Lab</a></strong><span>Real Brother Inc.</span><nav class="nav"><a href="../../technology/index.html">CoA technology</a><a href="../../playground/index.html" aria-current=page>Playground</a><a href="../../lessons/index.html">Lessons</a><a href="../../aibom-n/index.html">AIBOM-N</a><a href="../../about/index.html">About</a></nav><div class="lang"><b lang="en">English</b><a href="../../ko/playground/balance/index.html" lang="ko">한국어</a><a href="../../zh-tw/playground/balance/index.html" lang="zh-Hant">繁體中文</a><a href="../../zh-cn/playground/balance/index.html" lang="zh-Hans">简体中文</a></div></header>
+<section class="head1 pg"><h1>Balance a pole with CoA</h1><p class="lead">Push the cart left and right to keep the pole up. A gust comes every 2 seconds, and they get stronger. CoA holds on with seven neurons. Tap beside the pole to push it, or try it yourself.</p>
+<div class="tabs" id="tabs"><a href="../../playground/index.html">CoA Brick Breaker</a><a href="../../playground/gomoku/index.html">Gomoku</a><b>Pole Balancing</b></div>
+<div class="stage pole"><div><div class="pick small" id="who" role="group" aria-label="Who plays"><button type="button" data-k="ai">CoA</button><button type="button" data-k="me">Play yourself</button></div>
+<p class="say2" id="msg" aria-live="polite"></p><canvas id="scene" role="img" aria-label="A cart on a track with a pole standing on it. The orange arrow is the push on the cart, the violet dashes are what the memory neurons hold from a moment ago, and the blue streaks are wind."></canvas>
+<div class="pad" id="pad" hidden><button type="button" id="left" aria-label="Push left">◀</button><button type="button" id="right" aria-label="Push right">▶</button></div>
+<div class="hud"><div><span>Seconds up</span><b id="time"></b></div><div><span>Wind (N)</span><b id="gust"></b></div><div><span>Your best</span><b id="best"></b></div></div>
+<div class="row"><span>Pole length</span><div class="pick small" id="size" role="group" aria-label="Pole length"><button type="button" data-k="0">0.5 m</button><button type="button" data-k="1">1 m</button><button type="button" data-k="2">2 m</button></div></div>
+<div class="row"><span>Speed</span><div class="pick small" id="rate" role="group" aria-label="Speed"><button type="button" data-k="0.25">0.25×</button><button type="button" data-k="0.5">0.5×</button><button type="button" data-k="1">1×</button><button type="button" data-k="4">4×</button></div><button class="act" id="again" type="button">Restart</button><button class="txt" id="play" type="button" data-on="Pause" data-off="Resume"></button></div></div>
+<div><h2 class="h7">Seven neurons</h2><p class="note">Their output over the last 6 seconds. Tap one to switch it off.</p><div class="cells7" id="cells"></div><p id="state" aria-live="polite"></p><button class="txt" id="heal" type="button">Switch all on</button><p class="note">The orange arrow is the push on the cart. The violet dashes show what the memory neurons hold from a moment ago.</p></div></div>
+</section>
+<section class="tint"><h2>Switch off any one and it soon falls</h2><p class="lead">Averages of 1,000 games with a 1 m pole, one neuron off at a time. With all of them on, CoA lasts 100 seconds.</p><div class="scroll"><table class="led"><thead><tr><th>Neuron off</th><th>What it does</th><th class="num">Lasted</th></tr></thead><tbody><tr><td>None</td><td>All seven work together</td><td class="num">100 s</td></tr><tr><td>Place</td><td>Sees where the cart is</td><td class="num">13 s</td></tr><tr><td>Tilt</td><td>Sees how far the pole leans</td><td class="num">1.1 s</td></tr><tr><td>Place memory</td><td>Holds the place from a moment ago</td><td class="num">1.5 s</td></tr><tr><td>Tilt memory</td><td>Holds the tilt from a moment ago</td><td class="num">2.7 s</td></tr><tr><td>Place speed</td><td>Tells how fast the cart moves</td><td class="num">17 s</td></tr><tr><td>Tilt speed</td><td>Tells how fast the pole tips</td><td class="num">1.4 s</td></tr><tr><td>Push</td><td>Pushes the cart</td><td class="num">1.3 s</td></tr></tbody></table></div><p class="note wide">The same network also balances other lengths: 98 seconds on average with 0.5 m and 68 with 2 m. With no wind, it lasted the full 10 minutes in all 100 games at each length.</p></section>
+<section><h2>How CoA holds on</h2><div class="cols"><div><h3>It sees only place and tilt</h3><p>It is not told how fast the pole is tipping, and without that no one can keep it up.</p></div><div><h3>Memory gives it speed</h3><p>The memory neurons hold what was seen a moment ago. The difference from now is the speed.</p></div><div><h3>It pushes toward the fall</h3><p>One neuron adds up place, tilt and both speeds, then pushes the cart. It does this 50 times a second.</p></div></div><p class="note wide">The game ends when the pole tips too far or the cart reaches the end of the track. When you play, your push has the same limit as CoA's. The weights were designed, not trained. Pole balancing is a classic test for robot balance, and all the code here was written from scratch.</p>
+<div class="btns"><a class="act" href="../../lessons/index.html">Curious how these neurons work? See the lessons</a></div></section>
+
+</main>
+<footer>Real Brother Inc. · AGI Lab</footer>
+<script>const BASE="../../playground/",TXT={"n": ["Place", "Tilt", "Place memory", "Tilt memory", "Place speed", "Tilt speed", "Push"], "ai": "CoA is holding on. Tap beside the pole to push it.", "wait": "Press the picture and drag left or right. The farther you drag, the harder the push. Arrow keys work too.", "me": "Push the cart toward the side the pole is falling.", "fell": "The pole fell after # seconds.", "edge": "The cart hit the end of the track after # seconds.", "off": "Switched off: #", "whole": "All neurons are on.", "would": "While you play, this shows what CoA would do."};</script>
+<script src="../../playground/balance/app.js"></script>
+</body>
+</html>

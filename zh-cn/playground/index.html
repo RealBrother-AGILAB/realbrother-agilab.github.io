@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CoA 游乐场 | AGI Lab</title>
+<title>CoA 打砖块 | AGI Lab</title>
 <meta name="description" content="观看阿尔法神经元网络玩打砖块，关掉它的神经元，并让它在浏览器里学习。">
-<meta property="og:title" content="CoA 游乐场 | AGI Lab"><meta property="og:description" content="观看阿尔法神经元网络玩打砖块，关掉它的神经元，并让它在浏览器里学习。"><meta property="og:type" content="website"><meta property="og:url" content="https://realbrother-agilab.github.io/zh-cn/playground/">
+<meta property="og:title" content="CoA 打砖块 | AGI Lab"><meta property="og:description" content="观看阿尔法神经元网络玩打砖块，关掉它的神经元，并让它在浏览器里学习。"><meta property="og:type" content="website"><meta property="og:url" content="https://realbrother-agilab.github.io/zh-cn/playground/">
 <link rel="canonical" href="https://realbrother-agilab.github.io/zh-cn/playground/"><link rel="alternate" hreflang="en" href="https://realbrother-agilab.github.io/playground/"><link rel="alternate" hreflang="ko" href="https://realbrother-agilab.github.io/ko/playground/"><link rel="alternate" hreflang="zh-Hant" href="https://realbrother-agilab.github.io/zh-tw/playground/"><link rel="alternate" hreflang="zh-Hans" href="https://realbrother-agilab.github.io/zh-cn/playground/"><link rel="alternate" hreflang="x-default" href="https://realbrother-agilab.github.io/playground/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 8h16' stroke='%237a4a98' stroke-width='2'/%3E%3Crect x='1' y='4' width='6' height='8' rx='3' fill='%231f5f9f'/%3E%3Crect x='9' y='4' width='6' height='8' rx='3' fill='%231f5f9f'/%3E%3C/svg%3E">
 <style>
@@ -90,6 +90,7 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 .slots span button{white-space:nowrap}.led td{white-space:normal!important}
 @media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
 @media(max-width:620px){.nav{gap:0 15px;font-size:15px}}
+@media(min-width:861px) and (max-width:1200px){.nav{gap:0 15px;font-size:15px}.lang{gap:11px;font-size:14px}header>span{font-size:14px}header{gap:4px 10px}}
 .pick{display:inline-flex;flex-wrap:wrap;gap:8px;margin-top:26px}.pick button{background:none;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:3px;min-height:44px;padding:6px 16px}.pick button:hover{box-shadow:inset 0 0 0 1px var(--ink)}.pick [aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
 .pick.small{margin:0;gap:6px}.pick.small button{padding:6px 12px;font-size:15px;min-width:46px}
 .say{margin-top:14px;max-width:none;min-height:1.65em;color:var(--soft)}
@@ -110,19 +111,24 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 .pg+section .two{align-items:start}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}#game{max-width:500px}}
 @media(max-width:620px){.pick:not(.small){display:grid;grid-template-columns:1fr 1fr}.pick:not(.small) button{padding:6px 8px}#net{height:470px}.hud b{font-size:26px}}
+.tabs,.tabs>span{display:flex;flex-wrap:wrap;gap:4px 30px}.tabs{margin-top:28px;border-bottom:1px solid var(--line)}.tabs a,.tabs button,.tabs b{background:none;border:0;color:var(--ink);text-decoration:none;padding:12px 0;font-size:18px;font-weight:400;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs a:hover,.tabs button:hover{border-color:var(--line)}.tabs [aria-pressed=true],.tabs b{font-weight:650;border-color:var(--hot)}
+.how{margin-top:18px;max-width:46em;min-height:3.3em}.stage>div>.pick{margin:0 0 14px}.stage>div>.say{margin:0 0 10px;min-height:44px;display:flex;align-items:center}
+.pad5{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:". u ." "l f r" ". d .";gap:8px;margin-top:12px;max-width:360px}.pad5[hidden]{display:none}.pad5 button{min-height:58px;font-size:22px;border:0;border-radius:3px;background:var(--pale);touch-action:none;user-select:none;-webkit-user-select:none}.pad5 button:active{background:var(--hot);color:#fff}#k2{grid-area:u}#k1{grid-area:l}#k5{grid-area:f}#k3{grid-area:r}#k4{grid-area:d}
+.g3{max-width:680px}[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-<header><strong><a href="../../zh-cn/index.html">AGI Lab</a></strong><span>里尔兄弟股份有限公司</span><nav class="nav"><a href="../../zh-cn/technology/index.html">CoA 技术</a><a href="../../zh-cn/playground/index.html" aria-current=page>游乐场</a><a href="../../zh-cn/aibom-n/index.html">AIBOM-N</a><a href="../../zh-cn/about/index.html">关于我们</a></nav><div class="lang"><a href="../../playground/index.html" lang="en">English</a><a href="../../ko/playground/index.html" lang="ko">한국어</a><a href="../../zh-tw/playground/index.html" lang="zh-Hant">繁體中文</a><b lang="zh-Hans">简体中文</b></div></header>
-<section class="head1 pg"><h1>CoA 游乐场</h1><p class="lead">把球打回去的不是写好规则的游戏程序，而是一个小型神经网络的权重。点一下神经元把它关掉，马上就能看到结果。</p>
+<header><strong><a href="../../zh-cn/index.html">AGI Lab</a></strong><span>里尔兄弟股份有限公司</span><nav class="nav"><a href="../../zh-cn/technology/index.html">CoA 技术</a><a href="../../zh-cn/playground/index.html" aria-current=page>游乐场</a><a href="../../zh-cn/lessons/index.html">课程</a><a href="../../zh-cn/aibom-n/index.html">AIBOM-N</a><a href="../../zh-cn/about/index.html">关于我们</a></nav><div class="lang"><a href="../../playground/index.html" lang="en">English</a><a href="../../ko/playground/index.html" lang="ko">한국어</a><a href="../../zh-tw/playground/index.html" lang="zh-Hant">繁體中文</a><b lang="zh-Hans">简体中文</b></div></header>
+<section class="head1 pg"><h1>CoA 打砖块</h1><p class="lead">把球打回去的不是写好规则的游戏程序，而是一个小型神经网络的权重。点一下神经元把它关掉，马上就能看到结果。</p>
+<div class="tabs" id="tabs"><b>CoA 打砖块</b><a href="../../zh-cn/playground/gomoku/index.html">五子棋</a></div>
 <div class="pick" id="who" role="group" aria-label="玩家"><button type="button" data-k="coa0">CoA</button><button type="button" data-k="coa">CoA 强化学习</button><button type="button" data-k="learn">CoA 持续学习</button><button type="button" data-k="bk3">CoA 记忆</button><button type="button" data-k="astra">Astra (GPT-6)</button><button type="button" data-k="human">我来玩</button></div>
 <p class="say" id="msg" aria-live="polite"></p>
 <div class="stage"><div><canvas id="game" role="img" aria-label="打砖块游戏画面"></canvas>
 <div class="pad" id="pad" hidden><button type="button" id="bl" aria-label="向左">◀</button><button type="button" id="br" aria-label="向右">▶</button></div>
 <div class="hud"><div><span>分数</span><b id="score">0</b></div><div><span>完成局数</span><b id="games">0</b></div><div><span>平均</span><b id="mean">–</b></div></div>
 <div class="row"><button class="txt" id="run" type="button">暂停</button><div class="pick small" id="speed" role="group" aria-label="速度"><button type="button" data-k="0">1×</button><button type="button" data-k="1">4×</button><button type="button" data-k="2">16×</button><button type="button" data-k="3">最快</button></div></div></div>
-<div><canvas id="net" role="img" aria-label="神经网络图：32 个神经元、下一层，以及向左、不动、向右三个动作，以实际连接相连。"></canvas><p id="nread"></p><p class="note">连线依实际权重绘制。点一下神经元即关闭，再点一下即开启。</p><p style="margin-top:10px"><a href="../../zh-cn/playground/neuron/index.html">第 1 课：一个阿尔法神经元</a></p><p style="margin-top:10px"><a href="../../zh-cn/playground/design/index.html">第 2 课：不经学习，直接设计</a></p><p style="margin-top:10px"><a href="../../zh-cn/playground/switch-off/index.html">第 3 课：关闭神经元</a></p><p style="margin-top:10px"><a href="../../zh-cn/playground/forget-less/index.html">第 4 课：减少遗忘</a></p><p style="margin-top:10px"><a href="../../zh-cn/playground/self-harden/index.html">第 5 课：自行固定的神经元</a></p><p style="margin-top:10px"><a href="../../zh-cn/playground/memory-gate/index.html">第 6 课：记忆门</a></p><p style="margin-top:10px"><a href="../../zh-cn/playground/design-and-learn/index.html">第 7 课：先设计，再学习</a></p></div></div>
+<div><canvas id="net" role="img" aria-label="神经网络图：32 个神经元、下一层，以及向左、不动、向右三个动作，以实际连接相连。"></canvas><p id="nread"></p><p class="note">连线依实际权重绘制。点一下神经元即关闭，再点一下即开启。</p></div></div>
 </section>
 <section class="tint"><div class="two"><div><h2>试着弄坏它</h2><p>删掉一些权重再测 100 局，分数就会下降。更改会直接应用到所选的玩家。</p>
 <div class="stack"><button class="act line" id="aimoff" type="button">关闭瞄准神经元</button><button class="act line" id="cut" type="button">删除 20% 的权重</button><button class="txt" id="heal" type="button">还原</button></div></div>
@@ -143,6 +149,7 @@ h1[j] = g·h1[j] + (1−g)·tanh(e^α · p[j] / τ)
 h2[j] = g·h2[j] + (1−g)·tanh(e^α · Σ h1[i]·W2[i][j] / τ)
 score[k] = Σ h2[i]·W3[i][k] + b[k]</pre>
 </section>
+<section><h2>想了解这些神经元？前往课程</h2><p class="lead">通过七堂动手课程，了解阿尔法神经元如何运作。</p><div class="btns"><a class="act" href="../../zh-cn/lessons/index.html">课程列表</a></div></section>
 <section><h2>比较条件与来源</h2><div class="cols"><div><h3>相同大小</h3><p>所有玩家都是 600 个输入、两层各 32 个神经元、6 个输出。</p></div><div><h3>Astra</h3><p>由 OpenAI 的 GPT-6 Astra 以单次回复写出的神经网络。制作条件与 CoA 不同，仅供参考。公开它的研究者测得 517 分。</p><p><a href="https://github.com/RikiyaT/lm_understand-logs">权重来源</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div><div><h3>游戏引擎</h3><p>规则移植自 MinAtar（Young、Tian），以 GPL-3.0 公开。CoA 的权重与神经网络代码独立运行，不属于引擎。</p><p><a href="../../playground/engine/breakout-engine.js">引擎源代码</a> · <a href="../../playground/engine/LICENSE.txt">GPL-3.0</a> · <a href="https://github.com/kenjyoung/MinAtar">MinAtar</a></p></div></div></section>
 
 </main>

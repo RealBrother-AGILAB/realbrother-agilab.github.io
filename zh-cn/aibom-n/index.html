@@ -90,11 +90,12 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 .slots span button{white-space:nowrap}.led td{white-space:normal!important}
 @media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
 @media(max-width:620px){.nav{gap:0 15px;font-size:15px}}
+@media(min-width:861px) and (max-width:1200px){.nav{gap:0 15px;font-size:15px}.lang{gap:11px;font-size:14px}header>span{font-size:14px}header{gap:4px 10px}}
 </style>
 </head>
 <body>
 <main>
-<div class="dark"><header><strong><a href="../../zh-cn/index.html">AGI Lab</a></strong><span>里尔兄弟股份有限公司</span><nav class="nav"><a href="../../zh-cn/technology/index.html">CoA 技术</a><a href="../../zh-cn/playground/index.html">游乐场</a><a href="../../zh-cn/aibom-n/index.html" aria-current=page>AIBOM-N</a><a href="../../zh-cn/about/index.html">关于我们</a></nav><div class="lang"><a href="../../aibom-n/index.html" lang="en">English</a><a href="../../ko/aibom-n/index.html" lang="ko">한국어</a><a href="../../zh-tw/aibom-n/index.html" lang="zh-Hant">繁體中文</a><b lang="zh-Hans">简体中文</b></div></header>
+<div class="dark"><header><strong><a href="../../zh-cn/index.html">AGI Lab</a></strong><span>里尔兄弟股份有限公司</span><nav class="nav"><a href="../../zh-cn/technology/index.html">CoA 技术</a><a href="../../zh-cn/playground/index.html">游乐场</a><a href="../../zh-cn/lessons/index.html">课程</a><a href="../../zh-cn/aibom-n/index.html" aria-current=page>AIBOM-N</a><a href="../../zh-cn/about/index.html">关于我们</a></nav><div class="lang"><a href="../../aibom-n/index.html" lang="en">English</a><a href="../../ko/aibom-n/index.html" lang="ko">한국어</a><a href="../../zh-tw/aibom-n/index.html" lang="zh-Hant">繁體中文</a><b lang="zh-Hans">简体中文</b></div></header>
 <section class="head1 dark"><h1>以神经元为单位，确认 AI 模型是否仍是已签名的原始版本</h1><p class="lead">AIBOM-N 是 AI 模型的物料清单。它为每个神经元、注意力头和 MoE 专家留下指纹并签名。即使模型转换为 INT4 等较低精度，仍可确认它是否来自原始版本，并指出哪些神经元被改动。</p><div class="btns"><a class="act" href="https://github.com/RealBrother-AGILAB/aibom-n">公开代码</a><a class="act line" href="https://github.com/RealBrother-AGILAB/aibom-n-ledgers">已签名账本</a></div>
 <canvas id="map" data-auto role="img" aria-label="以橙色标示 25 个被替换神经元位置的图"></canvas><div class="read"><span id="spot">指向地图即可查看每个神经元的结果。</span><b id="found"></b></div>
 <div class="head" style="align-items:start;margin-top:14px"><p class="note" style="margin:0;max-width:52em">图中为 SmolLM2-135M 的 46,080 个神经元。每一横行是一层，最上方为第 0 层，最左侧为第 0 个神经元。我们混入另一模型的 25 个神经元并转换为 INT4 后进行检查，25 个全部找出，没有误判。橙色为实际混入的位置。</p><button class="act line" id="scan" type="button">重播检查过程</button></div></section></div>

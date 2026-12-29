@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lessons | AGI Lab</title>
+<meta name="description" content="Seven hands-on lessons on how the Alpha Neuron works.">
+<meta property="og:title" content="Lessons | AGI Lab"><meta property="og:description" content="Seven hands-on lessons on how the Alpha Neuron works."><meta property="og:type" content="website"><meta property="og:url" content="https://realbrother-agilab.github.io/lessons/">
+<link rel="canonical" href="https://realbrother-agilab.github.io/lessons/"><link rel="alternate" hreflang="en" href="https://realbrother-agilab.github.io/lessons/"><link rel="alternate" hreflang="ko" href="https://realbrother-agilab.github.io/ko/lessons/"><link rel="alternate" hreflang="zh-Hant" href="https://realbrother-agilab.github.io/zh-tw/lessons/"><link rel="alternate" hreflang="zh-Hans" href="https://realbrother-agilab.github.io/zh-cn/lessons/"><link rel="alternate" hreflang="x-default" href="https://realbrother-agilab.github.io/lessons/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 8h16' stroke='%237a4a98' stroke-width='2'/%3E%3Crect x='1' y='4' width='6' height='8' rx='3' fill='%231f5f9f'/%3E%3Crect x='9' y='4' width='6' height='8' rx='3' fill='%231f5f9f'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#17181b;--soft:#565b64;--line:#cfd3d9;--pale:#e9ecf0;--blue:#1f5f9f;--violet:#7a4a98;--hot:#f0561d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Inter","Segoe UI",system-ui,sans-serif;word-break:normal;overflow-wrap:break-word;overflow-x:clip}
+header,section,footer,.over{padding-inline:max(20px,5vw,calc((100vw - 1240px)/2))}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+p{margin:0;max-width:36em}
+button{font:inherit;color:inherit;cursor:pointer}
+.act{background:var(--ink);color:#fff;border:0;border-radius:3px;min-height:48px;padding:8px 22px;font-weight:600;transition:background .15s,transform .1s}.act:hover{background:var(--hot)}.act:active{transform:scale(.97)}
+.txt{background:none;border:0;min-height:44px;padding:6px 0;text-decoration:underline;text-underline-offset:5px}
+.hero{position:relative;height:clamp(560px,calc(98svh - 104px),840px);background:linear-gradient(#fdfdfe 20%,#d9dee5);overflow:hidden;display:flex;flex-direction:column}
+#cell{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#cell:active{cursor:grabbing}
+.hero>:not(canvas){position:relative;pointer-events:none}.hero a,.hero button{pointer-events:auto}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-block:20px}
+header strong{font-size:19px}header>span{color:var(--soft);font-size:15px;margin-right:auto}
+.lang{display:flex;gap:16px;font-size:15px}.lang>*{padding:6px 0}.lang b{font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 60px;align-items:end;padding-top:clamp(14px,3.5vh,44px)}
+h1{font-size:clamp(36px,5vw,64px);line-height:1.16;font-weight:650;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.top p+p{margin-top:8px}
+.ctl{padding-block:14px;min-height:104px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.ctl p{flex:0 1 25em;font-size:16px}
+.trace:has(>:empty){visibility:hidden}.trace{margin-left:auto;font-size:14px;color:#454a52;width:230px}
+#trace{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:68px;margin-bottom:6px}#trace i{display:block;height:5px;background:#9aa1ab;transition:width .3s}#trace i:last-child{background:var(--hot)}
+section{padding-block:clamp(52px,7vw,104px)}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:26px clamp(28px,5vw,72px);align-items:center}
+.two.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.two.flip>:first-child{order:2}
+.tint{background:var(--pale)}
+h2{font-size:clamp(27px,3vw,38px);line-height:1.25;font-weight:650;letter-spacing:-.015em;margin:0 0 14px}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+.steps{display:grid;margin:24px 0 8px;border-top:1px solid var(--line)}
+.steps button{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:52px;color:var(--soft);position:relative}
+.steps b{font-weight:600}.steps span{font-size:15px;line-height:1.5}
+.steps [aria-current]{color:var(--ink)}.steps [aria-current]::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--hot);transform-origin:left}
+.auto .steps [aria-current]::after{animation:run var(--beat) linear}@keyframes run{from{transform:scaleX(0)}}
+.links{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+#field{display:block;width:100%;aspect-ratio:8/5.6;touch-action:manipulation;cursor:pointer}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:3px;margin-top:24px}.seg button{background:none;border:0;min-height:46px;padding:6px 24px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#stack{display:block;width:100%;height:auto}#stack g{transition:transform .8s cubic-bezier(.6,0,.2,1),opacity .6s}#stack text{font-size:19px;fill:var(--ink)}
+.is-orig .co{transform:translate(190px,95px);opacity:0}.is-new .at{transform:translate(-190px,-95px);opacity:0}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin-top:26px}.big span{white-space:pre-line}.big b{font-size:clamp(64px,9vw,124px);line-height:1;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:2.35em}
+#plot{display:block;width:100%;height:280px;touch-action:pan-y;cursor:ew-resize}#plot text{font-size:15px;fill:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:ew-resize}
+input::-webkit-slider-runnable-track{height:2px;background:var(--ink)}input::-moz-range-track{height:2px;background:var(--ink)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:var(--hot);border:4px solid #fff;box-shadow:0 1px 5px #0006}input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--hot);border:4px solid #fff;box-shadow:0 1px 5px #0006}
+table{border-collapse:collapse;width:100%;margin-top:22px}
+th,td{text-align:left;vertical-align:baseline;padding:17px 24px 17px 0;border-top:1px solid var(--line);font-weight:400}
+td:nth-child(2){font-size:clamp(28px,3vw,38px);line-height:1.2;font-weight:650;letter-spacing:-.02em;white-space:nowrap}td:last-child{color:var(--soft)}th{width:22%}td:nth-child(2){width:24%}
+.dark{background:var(--ink);color:#f2f3f5}.dark a{color:#9cc6ee}.dark .note{color:#b4bac3}.dark .act{background:#f2f3f5;color:var(--ink)}.dark .act:hover{background:var(--hot);color:#fff}
+.head{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+#map{display:block;width:100%;height:clamp(230px,30vw,400px);margin-top:28px;cursor:crosshair;touch-action:pan-y}
+.read{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:12px;font-variant-numeric:tabular-nums;min-height:1.7em}.read b{color:#ff8a57;margin-left:auto}
+.mail{font-size:clamp(21px,3vw,34px);font-weight:600;letter-spacing:-.01em}
+footer{padding-block:0 36px;color:var(--soft);font-size:15px}
+.nogl #cell,.nogl+.ctl{display:none}.nogl{height:auto;padding-bottom:60px}
+@media(max-width:860px){.two,.two.flip{grid-template-columns:minmax(0,1fr)}.two.flip>:first-child{order:0}.top{grid-template-columns:minmax(0,1fr)}.hero{height:auto;min-height:calc(100svh - 150px)}#cell{position:static;order:9;flex:1 0 300px;height:300px;max-height:110vw}}
+@media(max-width:620px){body{font-size:16px}header>span{width:100%;order:3}header strong{margin-right:auto}.lang{gap:12px;font-size:14px}.trace{margin-left:0;width:100%}#trace{height:41px}.ctl{gap:10px 20px;padding-block:14px}.steps button{grid-template-columns:6.4em minmax(0,1fr)}
+#stack text{font-size:26px}#plot{height:230px}tr{display:block;padding:14px 0;border-top:1px solid var(--line)}th,td{display:block;border:0;padding:0;width:auto!important}.read b{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
+.nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px;margin-right:auto;margin-left:14px}.nav a{color:inherit;text-decoration:none;padding:6px 0}.nav a:hover,.nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+header strong a{color:inherit;text-decoration:none}header>span{margin-right:0}
+.head1{padding-block:clamp(30px,4.5vw,64px) clamp(48px,6vw,88px)}.head1 h1{font-size:clamp(33px,4.2vw,54px);margin-bottom:18px}
+.dark header a,.dark .lang a{color:inherit}.dark header>span{color:#b4bac3}
+.wide{max-width:none}.lead{font-size:18px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.btns a{display:inline-flex;align-items:center;text-decoration:none}.act.line{background:none;box-shadow:inset 0 0 0 1px currentColor;color:inherit}.dark .act.line{color:#f2f3f5}.btns a.act:not(.line){color:#fff}.dark .btns a.act:not(.line){color:var(--ink)}
+canvas.fig{display:block;width:100%}
+.cmp td{font-size:17px!important;font-weight:400!important;letter-spacing:0!important;line-height:1.6!important;white-space:normal!important;width:auto!important;color:var(--soft)}.cmp td:last-child{color:var(--ink);font-weight:600!important}.cmp thead th{border:0;padding-block:0 10px;font-size:15px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:30px 36px;margin-top:28px}.cols>*{border-top:2px solid currentColor;padding-top:14px}.cols h3,dt{font-size:20px;line-height:1.4;font-weight:600;margin:0 0 6px}.cols p,dd{margin:0;color:var(--soft)}.dark .cols p,.dark dd{color:#c9ced6}.cols small{display:block;margin-top:10px;font-size:15px;color:var(--blue);font-weight:600}
+dl{margin:22px 0 0;display:grid;gap:18px}
+.scroll,pre{overflow-x:auto}.led td{font-size:16px!important;font-weight:400!important;letter-spacing:0!important;width:auto!important;padding-block:12px;color:inherit}.led th{width:auto;font-size:15px;color:var(--soft);padding-block:0 10px;border:0}.led .num{text-align:right;font-variant-numeric:tabular-nums}
+pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;font:14.5px/1.8 Consolas,"SF Mono",Menlo,monospace}code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.93em;overflow-wrap:anywhere}
+.slots{display:grid;gap:4px;font-variant-numeric:tabular-nums}.slots>div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.4em 5.6em;gap:12px;align-items:center;font-size:15px}.slots span{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.slots span button{border:0;min-height:34px;padding:0;font-size:13px;color:#fff;transition:background .3s}.slots code{font-size:15px}.slots .bad{color:#c73f0c;font-weight:600}
+.info td{font-size:17px!important;font-weight:400!important;letter-spacing:0!important;white-space:normal!important;width:auto!important;color:var(--ink);line-height:1.6!important;padding-block:13px}.info th{padding-block:13px}
+.count{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:10px;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.nav{order:4;width:100%;margin-left:0}}
+@media(max-width:620px){.ctl .txt{order:3}.led tr{display:table-row}.led td,.led th{display:table-cell;padding:10px 14px 10px 0;border-top:1px solid var(--line);font-size:14px!important}.cmp thead{display:none}.cmp td::before{content:attr(data-l) ": ";font-weight:400;color:var(--soft)}.slots>div{grid-template-columns:minmax(0,1fr) 5.4em;gap:4px 10px;padding-bottom:6px}.slots>div>b{display:none}.slots>div>em{grid-column:1/-1}.slots span button{min-height:30px;font-size:12px;letter-spacing:-.03em}}
+.slots em{font-style:normal}.slots>div>em:empty{display:none}
+#heads{height:clamp(260px,37vw,480px);margin-top:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center;margin-top:12px;font-variant-numeric:tabular-nums}.pair b{font-size:19px}
+@media(max-width:620px){#heads{height:470px}.pair{font-size:15px}}
+.slots span button{white-space:nowrap}.led td{white-space:normal!important}
+@media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
+@media(max-width:620px){.nav{gap:0 15px;font-size:15px}}
+@media(min-width:861px) and (max-width:1200px){.nav{gap:0 15px;font-size:15px}.lang{gap:11px;font-size:14px}header>span{font-size:14px}header{gap:4px 10px}}
+.cards7{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:44px clamp(24px,3.5vw,52px);margin-top:40px}.cards7 a{display:block;color:inherit;text-decoration:none;border-top:2px solid var(--ink);padding-top:12px}.cards7 canvas{display:block;width:100%;height:210px;margin:6px 0 10px}.cards7 span{color:var(--hot);font-weight:600;font-size:15px}.cards7 h2{font-size:23px;margin:0 0 6px}.cards7 p{color:var(--soft);font-size:16px}.cards7 a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+</style>
+</head>
+<body>
+<main>
+<header><strong><a href="../index.html">AGI Lab</a></strong><span>Real Brother Inc.</span><nav class="nav"><a href="../technology/index.html">CoA technology</a><a href="../playground/index.html">Playground</a><a href="../lessons/index.html" aria-current=page>Lessons</a><a href="../aibom-n/index.html">AIBOM-N</a><a href="../about/index.html">About</a></nav><div class="lang"><b lang="en">English</b><a href="../ko/lessons/index.html" lang="ko">한국어</a><a href="../zh-tw/lessons/index.html" lang="zh-Hant">繁體中文</a><a href="../zh-cn/lessons/index.html" lang="zh-Hans">简体中文</a></div></header>
+<section class="head1"><h1>Lessons</h1><p class="lead">Learn how the Alpha Neuron works by trying it out, one step at a time. The lessons build on each other, and each takes a few minutes.</p><div class="cards7"><a href="../lessons/neuron/index.html"><span>Lesson 1</span><canvas aria-hidden="true"></canvas><h2>One Alpha Neuron</h2><p>Move one value, α, and watch the same neuron pass a value along or make a decision.</p></a><a href="../lessons/design/index.html"><span>Lesson 2</span><canvas aria-hidden="true"></canvas><h2>Designing without training</h2><p>Design a network's weights with three rule cards and solve a problem without any training.</p></a><a href="../lessons/switch-off/index.html"><span>Lesson 3</span><canvas aria-hidden="true"></canvas><h2>Switching neurons off</h2><p>Switch one neuron off and only its own job disappears. See it for yourself with a network that draws letters.</p></a><a href="../lessons/forget-less/index.html"><span>Lesson 4</span><canvas aria-hidden="true"></canvas><h2>Forgetting less</h2><p>Watch networks learn a new task live, and see how to forget less of the earlier one.</p></a><a href="../lessons/self-harden/index.html"><span>Lesson 5</span><canvas aria-hidden="true"></canvas><h2>Neurons that harden themselves</h2><p>Watch a network learn live as α rises by itself in its busiest neurons until they harden.</p></a><a href="../lessons/memory-gate/index.html"><span>Lesson 6</span><canvas aria-hidden="true"></canvas><h2>The memory gate</h2><p>See neurons work out which way a ball is moving from its current position alone, with the help of a memory gate.</p></a><a href="../lessons/design-and-learn/index.html"><span>Lesson 7</span><canvas aria-hidden="true"></canvas><h2>Design it, then let it learn</h2><p>Design the weights for the rules you know, let the network learn only the rest, and it learns well from few examples. Compare them live.</p></a></div></section>
+<section class="tint"><h2>See these neurons play games</h2><div class="btns"><a class="act" href="../playground/index.html">CoA Playground</a></div></section>
+</main>
+<footer>Real Brother Inc. · AGI Lab</footer>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const INK='#17181b',BLUE='#1f5f9f',VIO='#7a4a98',HOT='#f0561d';
+let seed=2718;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,j=a=>(rnd()-.5)*a;
+/* run a frame loop only while the element is on screen */
+const loop=(node,fn)=>{let on=false,last=0;const f=t=>{if(!on)return;fn(t,Math.min(100,t-last||16));last=t;requestAnimationFrame(f)};const io=new IntersectionObserver(e=>{const v=e[e.length-1].isIntersecting;if(v&&!on){on=true;last=performance.now();requestAnimationFrame(f)}else if(!v)on=false});io.observe(node)};
+const fit=c=>{const r=Math.min(2,devicePixelRatio||1),w=Math.round(c.clientWidth*r),h=Math.round(c.clientHeight*r);if(c.width!==w||c.height!==h){c.width=w;c.height=h}return r};
+/* one small picture per lesson, drawn from the same shapes the lessons use */
+{
+const O=[240,86,29],B=[31,95,159],V=[122,74,152],rgb=(v,l=1)=>{const c=v>0?O:B,k=.03+.97*Math.min(1,Math.abs(v));return `rgb(${c.map(x=>Math.round((255+(x-255)*k)*l))})`},th=Math.tanh;
+const BAR=[[-1.17,-.95,-.6,.6],[-.59,-.37,-.6,.6],[-1.17,-.37,.38,.6],[-1.17,-.37,-.11,.11],[-.12,.68,.38,.6],[-.12,.1,-.6,.6],[-.12,.68,-.6,-.38],[.46,.68,-.6,.11],[.25,.68,-.11,.11],[.93,1.17,-.6,.6]];
+const sheet=(f,WX=1,WY=1,n=34,tall=.42,flat=.75)=>(g,w,h,t)=>{const nx=Math.round(n*WX/WY),yaw=-.45+.12*Math.sin(t*.5),c=Math.cos(yaw),s=Math.sin(yaw),q=Math.abs(s),S=Math.min(w/(2*(WX*c+WY*q)+.1),h/(2*flat*(WY*c+WX*q)+tall+.12)),P=[],F=[];
+  for(let j=0;j<=n;j++)for(let i=0;i<=nx;i++){const x=-WX+2*WX*i/nx,y=-WY+2*WY*j/n,z=f(x,y,t),u=x*c-y*s,v=x*s+y*c;P.push([w/2+u*S,h/2-(v*flat+z*tall/2*1.1)*S,-v,z])}
+  for(let j=0;j<n;j++)for(let i=0;i<nx;i++){const k=j*(nx+1)+i,a=[P[k],P[k+1],P[k+nx+2],P[k+nx+1]];F.push([a[0][2]+a[2][2],a])}F.sort((a,b)=>a[0]-b[0]);
+  for(const [,a] of F){const v=(a[0][3]+a[1][3]+a[2][3]+a[3][3])/4,e=Math.min(1,Math.max(Math.abs(a[2][3]-a[0][3]),Math.abs(a[3][3]-a[1][3])));g.beginPath();a.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=g.strokeStyle=rgb(v,1-.28*e);g.lineWidth=.7;g.fill();if(e<.45)g.strokeStyle='#ffffff55';g.stroke()}};
+const iso=(g,w,h,nx,ny,H)=>{const a=Math.min(w/(nx+ny+1)/1.02,h/((nx+ny)*.5+H+.6)),ox=w/2-(nx-ny)*a/2,oy=h-a*((nx+ny)*.5+.25),P=(x,y,z=0)=>[ox+(x-y)*a,oy+(x+y)*a*.5-z*a],poly=(p,f)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath();g.fillStyle=f;g.fill()},sh=(c,q)=>`rgb(${c.map(x=>Math.round(q>0?x+(255-x)*q:x*(1+q)))})`;return {a,P,poly,cube:(x,y,z,d,c,top)=>{const q=[P(x,y,z),P(x+d,y,z),P(x+d,y+d,z),P(x,y+d,z)],e=p=>[p[0],p[1]+z*a];poly([q[3],q[2],e(q[2]),e(q[3])],sh(c,-.08));poly([q[2],q[1],e(q[1]),e(q[2])],sh(c,-.34));poly(q,top||sh(c,.3))}}};
+const R=Array.from({length:24},()=>rnd());
+const DRAW=[
+ sheet((x,y,t)=>th(Math.exp(1.1-1.9*Math.cos(t*.8))*(.8*x+.6*y))),
+ sheet((x,y)=>th(9*(th(9*(x+y+.7))+th(9*(-x-y+.7))-.7))),
+ sheet((x,y)=>BAR.some(b=>x>b[0]&&x<b[1]&&y>b[2]&&y<b[3])?1:-1,1.5,.9,40,.3,.86),
+ sheet((x,y,t)=>{const k=.5+.5*Math.sin(t*.7),p=Math.max(th(9*(.26-Math.abs(x))),th(9*(.26-Math.abs(y)))),q=th(5*(.62-Math.hypot(x*.9,y)));return p*(1-.55*k)+q*.55*k}),
+ (g,w,h,t)=>{const s=iso(g,w,h,6,4,2.6);s.poly([s.P(-.3,-.3),s.P(6.3,-.3),s.P(6.3,4.3),s.P(-.3,4.3)],'#eceff2');for(let d=0;d<9;d++)for(let y=0;y<4;y++){const x=d-y;if(x<0||x>5)continue;const r=R[y*6+x],k=clamp((t*.16)%1.35*1.25-.15,0,1),z=.14+(r>.42?r*2.4*k:.35*(1-k)),on=z>1.35;s.cube(x+.12,y+.12,z,.76,on?B:V)}},
+ (g,w,h,t)=>{const s=iso(g,w,h,6,6,.9),u=v=>.5+5*Math.abs(((v%2)+2)%2-1),x=u(t*.31),y=u(t*.23+.4),X=u((t-.55)*.31),Y=u((t-.55)*.23+.4);s.poly([s.P(0,0),s.P(6,0),s.P(6,6),s.P(0,6)],'#eef1f4');g.strokeStyle='#d5dae0';g.lineWidth=1;for(let i=0;i<=6;i++){g.beginPath();g.moveTo(...s.P(i,0));g.lineTo(...s.P(i,6));g.moveTo(...s.P(0,i));g.lineTo(...s.P(6,i));g.stroke()}const m=s.P(X,Y),b=s.P(x,y,.45);g.strokeStyle='#7a4a98';g.lineWidth=2.6;g.beginPath();g.ellipse(m[0],m[1],s.a*.62,s.a*.31,0,0,7);g.stroke();g.beginPath();g.moveTo(...m);g.lineTo(...s.P(x,y));g.lineWidth=1.3;g.stroke();const z=s.P(x,y);g.fillStyle='#17181b30';g.beginPath();g.ellipse(z[0],z[1],s.a*.42,s.a*.21,0,0,7);g.fill();g.fillStyle=HOT;g.beginPath();g.arc(b[0],b[1],s.a*.44,0,7);g.fill()},
+ sheet((x,y)=>Math.min(th(11*(.74-Math.abs(x))),th(11*(.74-Math.abs(y))),th(9*(Math.hypot(x-.22,y-.18)-.33)),th(9*(x+y+.85))))];
+[...document.querySelectorAll('.cards7 canvas')].forEach((c,i)=>{const g=c.getContext('2d');let first=true;const draw=t=>{const r=fit(c),w=c.width/r,h=c.height/r;g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);DRAW[i](g,w,h,t)};loop(c,t=>{if(first||!calm){draw(calm?1.6:t/1000);first=false}})})
+}
+}
+</script>
+</body>
+</html>

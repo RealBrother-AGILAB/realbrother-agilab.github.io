@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>與 CoA 下五子棋 | AGI Lab</title>
+<meta name="description" content="與設計出來的阿爾法神經元網路下五子棋，看看它為什麼下在那裡。">
+<meta property="og:title" content="與 CoA 下五子棋 | AGI Lab"><meta property="og:description" content="與設計出來的阿爾法神經元網路下五子棋，看看它為什麼下在那裡。"><meta property="og:type" content="website"><meta property="og:url" content="https://realbrother-agilab.github.io/zh-tw/playground/gomoku/">
+<link rel="canonical" href="https://realbrother-agilab.github.io/zh-tw/playground/gomoku/"><link rel="alternate" hreflang="en" href="https://realbrother-agilab.github.io/playground/gomoku/"><link rel="alternate" hreflang="ko" href="https://realbrother-agilab.github.io/ko/playground/gomoku/"><link rel="alternate" hreflang="zh-Hant" href="https://realbrother-agilab.github.io/zh-tw/playground/gomoku/"><link rel="alternate" hreflang="zh-Hans" href="https://realbrother-agilab.github.io/zh-cn/playground/gomoku/"><link rel="alternate" hreflang="x-default" href="https://realbrother-agilab.github.io/playground/gomoku/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 8h16' stroke='%237a4a98' stroke-width='2'/%3E%3Crect x='1' y='4' width='6' height='8' rx='3' fill='%231f5f9f'/%3E%3Crect x='9' y='4' width='6' height='8' rx='3' fill='%231f5f9f'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--ink:#17181b;--soft:#565b64;--line:#cfd3d9;--pale:#e9ecf0;--blue:#1f5f9f;--violet:#7a4a98;--hot:#f0561d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;word-break:normal;overflow-wrap:break-word;overflow-x:clip}
+header,section,footer,.over{padding-inline:max(20px,5vw,calc((100vw - 1240px)/2))}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+p{margin:0;max-width:36em}
+button{font:inherit;color:inherit;cursor:pointer}
+.act{background:var(--ink);color:#fff;border:0;border-radius:3px;min-height:48px;padding:8px 22px;font-weight:600;transition:background .15s,transform .1s}.act:hover{background:var(--hot)}.act:active{transform:scale(.97)}
+.txt{background:none;border:0;min-height:44px;padding:6px 0;text-decoration:underline;text-underline-offset:5px}
+.hero{position:relative;height:clamp(560px,calc(98svh - 104px),840px);background:linear-gradient(#fdfdfe 20%,#d9dee5);overflow:hidden;display:flex;flex-direction:column}
+#cell{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}#cell:active{cursor:grabbing}
+.hero>:not(canvas){position:relative;pointer-events:none}.hero a,.hero button{pointer-events:auto}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-block:20px}
+header strong{font-size:19px}header>span{color:var(--soft);font-size:15px;margin-right:auto}
+.lang{display:flex;gap:16px;font-size:15px}.lang>*{padding:6px 0}.lang b{font-weight:600}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 60px;align-items:end;padding-top:clamp(14px,3.5vh,44px)}
+h1{font-size:clamp(36px,5vw,64px);line-height:1.16;font-weight:650;letter-spacing:-.025em;margin:0;text-wrap:balance}
+.top p+p{margin-top:8px}
+.ctl{padding-block:14px;min-height:104px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.ctl p{flex:0 1 25em;font-size:16px}
+.trace:has(>:empty){visibility:hidden}.trace{margin-left:auto;font-size:14px;color:#454a52;width:230px}
+#trace{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:68px;margin-bottom:6px}#trace i{display:block;height:5px;background:#9aa1ab;transition:width .3s}#trace i:last-child{background:var(--hot)}
+section{padding-block:clamp(52px,7vw,104px)}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:26px clamp(28px,5vw,72px);align-items:center}
+.two.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.two.flip>:first-child{order:2}
+.tint{background:var(--pale)}
+h2{font-size:clamp(27px,3vw,38px);line-height:1.25;font-weight:650;letter-spacing:-.015em;margin:0 0 14px}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+.steps{display:grid;margin:24px 0 8px;border-top:1px solid var(--line)}
+.steps button{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 0;min-height:52px;color:var(--soft);position:relative}
+.steps b{font-weight:600}.steps span{font-size:15px;line-height:1.5}
+.steps [aria-current]{color:var(--ink)}.steps [aria-current]::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--hot);transform-origin:left}
+.auto .steps [aria-current]::after{animation:run var(--beat) linear}@keyframes run{from{transform:scaleX(0)}}
+.links{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+#field{display:block;width:100%;aspect-ratio:8/5.6;touch-action:manipulation;cursor:pointer}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:3px;margin-top:24px}.seg button{background:none;border:0;min-height:46px;padding:6px 24px}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#stack{display:block;width:100%;height:auto}#stack g{transition:transform .8s cubic-bezier(.6,0,.2,1),opacity .6s}#stack text{font-size:19px;fill:var(--ink)}
+.is-orig .co{transform:translate(190px,95px);opacity:0}.is-new .at{transform:translate(-190px,-95px);opacity:0}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;margin-top:26px}.big span{white-space:pre-line}.big b{font-size:clamp(64px,9vw,124px);line-height:1;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:2.35em}
+#plot{display:block;width:100%;height:280px;touch-action:pan-y;cursor:ew-resize}#plot text{font-size:15px;fill:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:ew-resize}
+input::-webkit-slider-runnable-track{height:2px;background:var(--ink)}input::-moz-range-track{height:2px;background:var(--ink)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-13px;border-radius:50%;background:var(--hot);border:4px solid #fff;box-shadow:0 1px 5px #0006}input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--hot);border:4px solid #fff;box-shadow:0 1px 5px #0006}
+table{border-collapse:collapse;width:100%;margin-top:22px}
+th,td{text-align:left;vertical-align:baseline;padding:17px 24px 17px 0;border-top:1px solid var(--line);font-weight:400}
+td:nth-child(2){font-size:clamp(28px,3vw,38px);line-height:1.2;font-weight:650;letter-spacing:-.02em;white-space:nowrap}td:last-child{color:var(--soft)}th{width:22%}td:nth-child(2){width:24%}
+.dark{background:var(--ink);color:#f2f3f5}.dark a{color:#9cc6ee}.dark .note{color:#b4bac3}.dark .act{background:#f2f3f5;color:var(--ink)}.dark .act:hover{background:var(--hot);color:#fff}
+.head{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:end;justify-content:space-between}
+#map{display:block;width:100%;height:clamp(230px,30vw,400px);margin-top:28px;cursor:crosshair;touch-action:pan-y}
+.read{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:12px;font-variant-numeric:tabular-nums;min-height:1.7em}.read b{color:#ff8a57;margin-left:auto}
+.mail{font-size:clamp(21px,3vw,34px);font-weight:600;letter-spacing:-.01em}
+footer{padding-block:0 36px;color:var(--soft);font-size:15px}
+.nogl #cell,.nogl+.ctl{display:none}.nogl{height:auto;padding-bottom:60px}
+@media(max-width:860px){.two,.two.flip{grid-template-columns:minmax(0,1fr)}.two.flip>:first-child{order:0}.top{grid-template-columns:minmax(0,1fr)}.hero{height:auto;min-height:calc(100svh - 150px)}#cell{position:static;order:9;flex:1 0 300px;height:300px;max-height:110vw}}
+@media(max-width:620px){body{font-size:16px}header>span{width:100%;order:3}header strong{margin-right:auto}.lang{gap:12px;font-size:14px}.trace{margin-left:0;width:100%}#trace{height:41px}.ctl{gap:10px 20px;padding-block:14px}.steps button{grid-template-columns:6.4em minmax(0,1fr)}
+#stack text{font-size:26px}#plot{height:230px}tr{display:block;padding:14px 0;border-top:1px solid var(--line)}th,td{display:block;border:0;padding:0;width:auto!important}.read b{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}}
+.nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px;margin-right:auto;margin-left:14px}.nav a{color:inherit;text-decoration:none;padding:6px 0}.nav a:hover,.nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+header strong a{color:inherit;text-decoration:none}header>span{margin-right:0}
+.head1{padding-block:clamp(30px,4.5vw,64px) clamp(48px,6vw,88px)}.head1 h1{font-size:clamp(33px,4.2vw,54px);margin-bottom:18px}
+.dark header a,.dark .lang a{color:inherit}.dark header>span{color:#b4bac3}
+.wide{max-width:none}.lead{font-size:18px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.btns a{display:inline-flex;align-items:center;text-decoration:none}.act.line{background:none;box-shadow:inset 0 0 0 1px currentColor;color:inherit}.dark .act.line{color:#f2f3f5}.btns a.act:not(.line){color:#fff}.dark .btns a.act:not(.line){color:var(--ink)}
+canvas.fig{display:block;width:100%}
+.cmp td{font-size:17px!important;font-weight:400!important;letter-spacing:0!important;line-height:1.6!important;white-space:normal!important;width:auto!important;color:var(--soft)}.cmp td:last-child{color:var(--ink);font-weight:600!important}.cmp thead th{border:0;padding-block:0 10px;font-size:15px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:30px 36px;margin-top:28px}.cols>*{border-top:2px solid currentColor;padding-top:14px}.cols h3,dt{font-size:20px;line-height:1.4;font-weight:600;margin:0 0 6px}.cols p,dd{margin:0;color:var(--soft)}.dark .cols p,.dark dd{color:#c9ced6}.cols small{display:block;margin-top:10px;font-size:15px;color:var(--blue);font-weight:600}
+dl{margin:22px 0 0;display:grid;gap:18px}
+.scroll,pre{overflow-x:auto}.led td{font-size:16px!important;font-weight:400!important;letter-spacing:0!important;width:auto!important;padding-block:12px;color:inherit}.led th{width:auto;font-size:15px;color:var(--soft);padding-block:0 10px;border:0}.led .num{text-align:right;font-variant-numeric:tabular-nums}
+pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;font:14.5px/1.8 Consolas,"SF Mono",Menlo,monospace}code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:.93em;overflow-wrap:anywhere}
+.slots{display:grid;gap:4px;font-variant-numeric:tabular-nums}.slots>div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.4em 5.6em;gap:12px;align-items:center;font-size:15px}.slots span{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}.slots span button{border:0;min-height:34px;padding:0;font-size:13px;color:#fff;transition:background .3s}.slots code{font-size:15px}.slots .bad{color:#c73f0c;font-weight:600}
+.info td{font-size:17px!important;font-weight:400!important;letter-spacing:0!important;white-space:normal!important;width:auto!important;color:var(--ink);line-height:1.6!important;padding-block:13px}.info th{padding-block:13px}
+.count{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:10px;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.nav{order:4;width:100%;margin-left:0}}
+@media(max-width:620px){.ctl .txt{order:3}.led tr{display:table-row}.led td,.led th{display:table-cell;padding:10px 14px 10px 0;border-top:1px solid var(--line);font-size:14px!important}.cmp thead{display:none}.cmp td::before{content:attr(data-l) ": ";font-weight:400;color:var(--soft)}.slots>div{grid-template-columns:minmax(0,1fr) 5.4em;gap:4px 10px;padding-bottom:6px}.slots>div>b{display:none}.slots>div>em{grid-column:1/-1}.slots span button{min-height:30px;font-size:12px;letter-spacing:-.03em}}
+.slots em{font-style:normal}.slots>div>em:empty{display:none}
+#heads{height:clamp(260px,37vw,480px);margin-top:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center;margin-top:12px;font-variant-numeric:tabular-nums}.pair b{font-size:19px}
+@media(max-width:620px){#heads{height:470px}.pair{font-size:15px}}
+.slots span button{white-space:nowrap}.led td{white-space:normal!important}
+@media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
+@media(max-width:620px){.nav{gap:0 15px;font-size:15px}}
+@media(min-width:861px) and (max-width:1200px){.nav{gap:0 15px;font-size:15px}.lang{gap:11px;font-size:14px}header>span{font-size:14px}header{gap:4px 10px}}
+.pick{display:inline-flex;flex-wrap:wrap;gap:8px;margin-top:26px}.pick button{background:none;border:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:3px;min-height:44px;padding:6px 16px}.pick button:hover{box-shadow:inset 0 0 0 1px var(--ink)}.pick [aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.pick.small{margin:0;gap:6px}.pick.small button{padding:6px 12px;font-size:15px;min-width:46px}
+.say{margin-top:14px;max-width:none;min-height:1.65em;color:var(--soft)}
+.stage{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:26px clamp(28px,5vw,72px);margin-top:20px;align-items:start}
+#game{display:block;width:100%;aspect-ratio:1;box-shadow:0 0 0 1px var(--line)}
+#net{display:block;width:100%;height:500px}#nread{margin-top:8px;min-height:1.65em;font-variant-numeric:tabular-nums;max-width:none}#nread+.note{margin-top:2px}
+.hud{display:flex;flex-wrap:wrap;gap:6px 34px;margin-top:14px}.hud span{display:block;font-size:15px;color:var(--soft)}.hud b{display:block;font-size:30px;line-height:1.2;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-width:2.6em}
+.row{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:12px}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.pad[hidden]{display:none}.pad button{min-height:64px;font-size:24px;border:0;border-radius:3px;background:var(--pale);touch-action:none;user-select:none;-webkit-user-select:none}.pad button:active{background:var(--hot);color:#fff}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:22px}
+#state{font-weight:600;font-size:18px}#state.hot{color:#c73f0c}.act:disabled{background:#8a919c;cursor:default}.act.line:disabled{background:none;color:#8a919c}
+.prog{height:3px;background:var(--line);margin:16px 0 4px}.prog i{display:block;height:100%;width:0;background:var(--hot)}
+.bars p{font-size:15px;color:var(--soft);margin:16px 0 4px;max-width:none}.bars div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:9px 0}.bars b{font-weight:650;font-variant-numeric:tabular-nums}.bars i{grid-column:1/-1;height:9px}
+.pickn{margin-top:26px}select{font:inherit;color:inherit;background:#fff;border:1px solid var(--ink);border-radius:3px;min-height:46px;padding:6px 12px;max-width:100%}select:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.grids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 30px;margin-top:20px}.grids h3{font-size:16px;font-weight:600;margin:0 0 8px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;background:var(--line);padding:2px}.cells span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.cells .path{outline:2px solid var(--ink);outline-offset:-2px}
+.live{margin-top:34px}#chart{display:block;width:100%;height:230px}
+.pg+section .two{align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}#game{max-width:500px}}
+@media(max-width:620px){.pick:not(.small){display:grid;grid-template-columns:1fr 1fr}.pick:not(.small) button{padding:6px 8px}#net{height:470px}.hud b{font-size:26px}}
+.tabs,.tabs>span{display:flex;flex-wrap:wrap;gap:4px 30px}.tabs{margin-top:28px;border-bottom:1px solid var(--line)}.tabs a,.tabs button,.tabs b{background:none;border:0;color:var(--ink);text-decoration:none;padding:12px 0;font-size:18px;font-weight:400;border-bottom:3px solid transparent;margin-bottom:-1px}.tabs a:hover,.tabs button:hover{border-color:var(--line)}.tabs [aria-pressed=true],.tabs b{font-weight:650;border-color:var(--hot)}
+.how{margin-top:18px;max-width:46em;min-height:3.3em}.stage>div>.pick{margin:0 0 14px}.stage>div>.say{margin:0 0 10px;min-height:44px;display:flex;align-items:center}
+.pad5{display:grid;grid-template-columns:repeat(3,1fr);grid-template-areas:". u ." "l f r" ". d .";gap:8px;margin-top:12px;max-width:360px}.pad5[hidden]{display:none}.pad5 button{min-height:58px;font-size:22px;border:0;border-radius:3px;background:var(--pale);touch-action:none;user-select:none;-webkit-user-select:none}.pad5 button:active{background:var(--hot);color:#fff}#k2{grid-area:u}#k1{grid-area:l}#k5{grid-area:f}#k3{grid-area:r}#k4{grid-area:d}
+.g3{max-width:680px}[hidden]{display:none!important}
+#board{display:block;width:100%;aspect-ratio:1;cursor:pointer;touch-action:manipulation}.say2{font-size:20px;font-weight:650;min-height:1.65em;margin-bottom:8px;max-width:none}
+.stage .pick.small{margin:0 0 6px}#why{font-size:18px;min-height:3.3em;display:flex;align-items:center;max-width:none}#net{height:430px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;cursor:pointer;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--hot)}#tally{font-variant-numeric:tabular-nums;font-weight:600;margin-right:auto}.stage .row .act{min-height:44px}
+</style>
+</head>
+<body>
+<main>
+<header><strong><a href="../../../zh-tw/index.html">AGI Lab</a></strong><span>里爾兄弟股份有限公司</span><nav class="nav"><a href="../../../zh-tw/technology/index.html">CoA 技術</a><a href="../../../zh-tw/playground/index.html" aria-current=page>遊樂場</a><a href="../../../zh-tw/lessons/index.html">課程</a><a href="../../../zh-tw/aibom-n/index.html">AIBOM-N</a><a href="../../../zh-tw/about/index.html">關於我們</a></nav><div class="lang"><a href="../../../playground/gomoku/index.html" lang="en">English</a><a href="../../../ko/playground/gomoku/index.html" lang="ko">한국어</a><b lang="zh-Hant">繁體中文</b><a href="../../../zh-cn/playground/gomoku/index.html" lang="zh-Hans">简体中文</a></div></header>
+<section class="head1 pg"><h1>與 CoA 下五子棋</h1><p class="lead">先連成五子者獲勝。CoA 不會預想後面的棋步，看一眼棋盤就下。試著贏它吧。</p>
+<div class="tabs" id="tabs"><a href="../../../zh-tw/playground/index.html">CoA 打磚塊</a><b>五子棋</b></div>
+<div class="stage"><div><p class="say2" id="msg" aria-live="polite"></p><canvas id="board" role="img" aria-label="15×15 棋盤，點空位即可落子。"></canvas>
+<div class="row"><b id="tally"></b><button class="act" id="new" type="button">重新開始</button><button class="txt" id="undo" type="button">悔棋</button></div></div>
+<div><div class="pick small" id="who" role="group" aria-label="誰先下"><button type="button" data-k="me">我先下</button><button type="button" data-k="ai">CoA 先下</button><button type="button" data-k="watch">CoA 對 CoA</button></div>
+<p id="why" aria-live="polite"></p><canvas id="net" role="img" aria-label="將 5,148 個神經元依功能畫成九組。觸發的為藍色，決定這一手的為橘色。"></canvas><p id="nread"></p>
+<label class="chk"><input type="checkbox" id="heat" checked> 顯示 CoA 的評分</label><p class="note">一格就是一個神經元。每條五格的線由九個神經元計算棋子。橘色是決定這一手的神經元，對應的線會畫在棋盤上。</p></div></div>
+</section>
+<section class="tint"><div class="two"><div><h2>試著讓它變弱</h2><p>關掉防守神經元，CoA 就看不見你的棋子。關掉進攻神經元，它就只會防守。關掉後再下一局看看。</p><div class="stack"><button class="act line" id="nod" type="button">關閉防守神經元</button><button class="act line" id="noa" type="button">關閉進攻神經元</button><button class="txt" id="heal" type="button">全部開啟</button></div><p id="state" aria-live="polite" style="margin-top:14px"></p></div>
+<div class="scroll"><table class="led"><thead><tr><th>對手</th><th class="num">局數</th><th class="num">CoA 獲勝</th></tr></thead><tbody><tr><td>隨機落子</td><td class="num">1,000</td><td class="num">1,000</td></tr><tr><td>關閉防守的 CoA</td><td class="num">1,000</td><td class="num">977</td></tr></tbody></table><p class="note">每局先在中央附近隨機放三顆棋子再開始。神經網路沒有經過學習。</p></div></div></section>
+<section><h2>CoA 如何選擇</h2><div class="cols"><div><h3>看 572 條線</h3><p>15×15 的棋盤上，橫、直、斜共有 572 條五格的線。</p></div><div><h3>計算每條線的棋子</h3><p>每條線有九個神經元，看雙方各有幾顆棋子。兩色混在一起的線連不成五子，所以不會觸發。</p></div><div><h3>下在最急的地方</h3><p>觸發的神經元會為線上的空位加分，CoA 就下在總分最高的位置。</p></div></div><p class="note wide">橫、直、斜連成五子以上即獲勝，沒有禁手規則。五子棋是任何人都能使用的傳統遊戲，這裡的規則、神經網路與頁面程式碼都是全新撰寫。</p>
+<div class="btns"><a class="act" href="../../../zh-tw/lessons/index.html">想了解這些神經元？前往課程</a></div></section>
+
+</main>
+<footer>里爾兄弟股份有限公司 · AGI Lab</footer>
+<script>const BASE="../../../playground/",TXT={"yours": "輪到你了，請點空位。", "think": "CoA 正在看棋盤。", "won": "你贏了！", "lost": "CoA 獲勝。", "draw": "和局。", "b": "黑方獲勝。", "w": "白方獲勝。", "tally": "我 # · CoA % · 和局 @", "group": ["空線", "CoA 1", "CoA 2", "CoA 3", "CoA 4", "對方 1", "對方 2", "對方 3", "對方 4"], "why": ["第一手，下在中央。", "這裡還有許多可以連的線。", "連成二子。", "連成三子。", "連成四子。", "完成五子。", "牽制對方的棋子。", "擋住對方的二子。", "擋住對方的三子。", "擋住對方的四子。"], "reason": "CoA 這樣下的原因：", "idle": "CoA 落子後，會在這裡說明原因。", "on": "觸發的神經元 #/5,148", "offd": "防守已關閉", "offa": "進攻已關閉", "whole": "原始狀態"};</script>
+<script src="../../../playground/gomoku/app.js"></script>
+</body>
+</html>

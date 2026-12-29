@@ -90,11 +90,12 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 .slots span button{white-space:nowrap}.led td{white-space:normal!important}
 @media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
 @media(max-width:620px){.nav{gap:0 15px;font-size:15px}}
+@media(min-width:861px) and (max-width:1200px){.nav{gap:0 15px;font-size:15px}.lang{gap:11px;font-size:14px}header>span{font-size:14px}header{gap:4px 10px}}
 </style>
 </head>
 <body>
 <main>
-<div class="dark"><header><strong><a href="../../ko/index.html">AGI Lab</a></strong><span>주식회사 리얼브라더</span><nav class="nav"><a href="../../ko/technology/index.html">CoA 기술</a><a href="../../ko/playground/index.html">플레이그라운드</a><a href="../../ko/aibom-n/index.html" aria-current=page>AIBOM-N</a><a href="../../ko/about/index.html">소개</a></nav><div class="lang"><a href="../../aibom-n/index.html" lang="en">English</a><b lang="ko">한국어</b><a href="../../zh-tw/aibom-n/index.html" lang="zh-Hant">繁體中文</a><a href="../../zh-cn/aibom-n/index.html" lang="zh-Hans">简体中文</a></div></header>
+<div class="dark"><header><strong><a href="../../ko/index.html">AGI Lab</a></strong><span>주식회사 리얼브라더</span><nav class="nav"><a href="../../ko/technology/index.html">CoA 기술</a><a href="../../ko/playground/index.html">플레이그라운드</a><a href="../../ko/lessons/index.html">레슨</a><a href="../../ko/aibom-n/index.html" aria-current=page>AIBOM-N</a><a href="../../ko/about/index.html">소개</a></nav><div class="lang"><a href="../../aibom-n/index.html" lang="en">English</a><b lang="ko">한국어</b><a href="../../zh-tw/aibom-n/index.html" lang="zh-Hant">繁體中文</a><a href="../../zh-cn/aibom-n/index.html" lang="zh-Hans">简体中文</a></div></header>
 <section class="head1 dark"><h1>AI 모델이 서명된 원본 그대로인지, 뉴런 단위로 확인합니다</h1><p class="lead">AIBOM-N은 AI 모델의 부품 명세서입니다. 뉴런, 어텐션 헤드, MoE 전문가마다 지문을 남기고 서명합니다. 모델을 INT4 같은 낮은 정밀도로 바꾼 뒤에도 원본에서 나온 것인지 확인하고, 바뀐 뉴런이 있으면 어디인지 짚어 줍니다.</p><div class="btns"><a class="act" href="https://github.com/RealBrother-AGILAB/aibom-n">공개 코드</a><a class="act line" href="https://github.com/RealBrother-AGILAB/aibom-n-ledgers">서명된 원장</a></div>
 <canvas id="map" data-auto role="img" aria-label="뉴런 25개를 바꿔 넣은 자리가 주황색으로 표시된 그림"></canvas><div class="read"><span id="spot">지도 위를 짚으면 뉴런마다 결과가 나옵니다.</span><b id="found"></b></div>
 <div class="head" style="align-items:start;margin-top:14px"><p class="note" style="margin:0;max-width:52em">SmolLM2-135M의 뉴런 46,080개입니다. 가로줄 하나가 층 하나, 왼쪽부터 0번 뉴런입니다. 다른 모델의 뉴런 25개를 섞고 INT4로 바꾼 뒤 확인했더니, 25개를 모두 찾았고 잘못 짚은 것은 없었습니다. 주황색이 실제로 섞은 자리입니다(위아래 순서는 0번 층부터).</p><button class="act line" id="scan" type="button">검사 과정 보기</button></div></section></div>

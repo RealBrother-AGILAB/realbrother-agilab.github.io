@@ -170,7 +170,7 @@ const ring=(g,s,x,y,R)=>{const p=s.map((v,i)=>{const r=R*clamp(.56+v/127*.62,.16
 const cv=$('wall'),g=cv.getContext('2d'),hue=Array.from({length:N},()=>RGB[0].slice());let cell=[8,1,0,0];
 function move(dt){const q=calm?1:1-Math.exp(-dt/130);C.forEach((c,i)=>{const t=RGB[kind(c)];for(let j=0;j<K;j++)face[i][j]+=(c.s[j]-face[i][j])*q;for(let j=0;j<3;j++)hue[i][j]+=(t[j]-hue[i][j])*q})}
 function glyph(g,i,x,y,R,big){const c=`rgb(${hue[i].map(Math.round)})`;ring(g,face[i],x,y,R);g.globalAlpha=big?.16:.22;g.fillStyle=c;g.fill();g.globalAlpha=1;g.strokeStyle=c;g.lineWidth=big?3:2;g.lineJoin='round';g.stroke();ring(g,S0[i],x,y,R);g.strokeStyle=INK;g.lineWidth=big?1.4:.9;g.setLineDash(big?[5,4]:[2.5,2.5]);g.stroke();g.setLineDash([])}
-function wall(){const r=fit(cv),w=cv.width/r,h=cv.height/r,nx=w<560?5:8,ny=N/nx,s=Math.min(w/nx,h/ny),x0=(w-s*nx)/2,y0=(h-s*ny)/2;cell=[nx,s,x0,y0];g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.font='12px system-ui,sans-serif';g.textBaseline='top';
+function wall(){const r=fit(cv),w=cv.width/r,h=cv.height/r,nx=w<h?5:8,ny=N/nx,s=Math.min(w/nx,h/ny),x0=(w-s*nx)/2,y0=(h-s*ny)/2;cell=[nx,s,x0,y0];g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.font='12px system-ui,sans-serif';g.textBaseline='top';
   for(let i=0;i<N;i++){const x=x0+(i%nx)*s,y=y0+(i/nx|0)*s;if(i===sel){g.fillStyle='#eef1f4';g.fillRect(x+1,y+1,s-2,s-2);g.strokeStyle=INK;g.lineWidth=1.6;g.strokeRect(x+1,y+1,s-2,s-2)}g.fillStyle='#565b64';g.fillText(i+1,x+6,y+6);glyph(g,i,x+s/2,y+s/2+3,s*.43)}}
 const bc=$('big'),bg=bc.getContext('2d');
 function big(){const r=fit(bc),w=bc.width/r,h=bc.height/r;bg.setTransform(r,0,0,r,0,0);bg.clearRect(0,0,w,h);glyph(bg,sel,w/2,h/2,Math.min(w,h)/2-3,true)}

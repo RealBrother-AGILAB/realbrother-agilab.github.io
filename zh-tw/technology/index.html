@@ -89,11 +89,12 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 @media(max-width:620px){#heads{height:470px}.pair{font-size:15px}}
 .slots span button{white-space:nowrap}.led td{white-space:normal!important}
 @media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
+@media(max-width:620px){.nav{gap:0 15px;font-size:15px}}
 </style>
 </head>
 <body>
 <main>
-<header><strong><a href="../../zh-tw/index.html">AGI Lab</a></strong><span>里爾兄弟股份有限公司</span><nav class="nav"><a href="../../zh-tw/technology/index.html" aria-current=page>CoA 技術</a><a href="../../zh-tw/aibom-n/index.html">AIBOM-N</a><a href="../../zh-tw/about/index.html">關於我們</a></nav><div class="lang"><a href="../../technology/index.html" lang="en">English</a><a href="../../ko/technology/index.html" lang="ko">한국어</a><b lang="zh-Hant">繁體中文</b><a href="../../zh-cn/technology/index.html" lang="zh-Hans">简体中文</a></div></header>
+<header><strong><a href="../../zh-tw/index.html">AGI Lab</a></strong><span>里爾兄弟股份有限公司</span><nav class="nav"><a href="../../zh-tw/technology/index.html" aria-current=page>CoA 技術</a><a href="../../zh-tw/playground/index.html">遊樂場</a><a href="../../zh-tw/aibom-n/index.html">AIBOM-N</a><a href="../../zh-tw/about/index.html">關於我們</a></nav><div class="lang"><a href="../../technology/index.html" lang="en">English</a><a href="../../ko/technology/index.html" lang="ko">한국어</a><b lang="zh-Hant">繁體中文</b><a href="../../zh-cn/technology/index.html" lang="zh-Hans">简体中文</a></div></header>
 <section class="head1"><div class="two"><div><h1>CoA 如何學習</h1><p>CoA 的每個神經元都帶有一個表示固化程度的數值。這一個數值同時決定學習的快慢與是否受到保護。以下四個步驟會隨每個文字片段反覆進行。</p>
 <div class="steps" id="steps"><button type="button"><b>讀取</b><span>讀入一個文字片段，融入固定大小的狀態，不另外累積已讀過的文字。</span></button><button type="button"><b>競爭</b><span>神經元比較對此輸入的反應強度，只有反應強的神經元會啟動。</span></button><button type="button"><b>固化</b><span>經常勝出的神經元逐漸固化，較少使用的則鬆開。超過門檻的神經元會受到保護。</span></button><button type="button"><b>學習</b><span>依誤差修正權重。略過受保護的神經元，只修正尚未固化的神經元。</span></button></div>
 <button class="txt" id="play" type="button" data-on="暫停" data-off="自動播放">暫停</button></div>

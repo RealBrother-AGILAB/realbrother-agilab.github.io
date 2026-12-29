@@ -89,11 +89,12 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 @media(max-width:620px){#heads{height:470px}.pair{font-size:15px}}
 .slots span button{white-space:nowrap}.led td{white-space:normal!important}
 @media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
+@media(max-width:620px){.nav{gap:0 15px;font-size:15px}}
 </style>
 </head>
 <body>
 <main>
-<header><strong><a href="../../ko/index.html">AGI Lab</a></strong><span>주식회사 리얼브라더</span><nav class="nav"><a href="../../ko/technology/index.html" aria-current=page>CoA 기술</a><a href="../../ko/aibom-n/index.html">AIBOM-N</a><a href="../../ko/about/index.html">소개</a></nav><div class="lang"><a href="../../technology/index.html" lang="en">English</a><b lang="ko">한국어</b><a href="../../zh-tw/technology/index.html" lang="zh-Hant">繁體中文</a><a href="../../zh-cn/technology/index.html" lang="zh-Hans">简体中文</a></div></header>
+<header><strong><a href="../../ko/index.html">AGI Lab</a></strong><span>주식회사 리얼브라더</span><nav class="nav"><a href="../../ko/technology/index.html" aria-current=page>CoA 기술</a><a href="../../ko/playground/index.html">플레이그라운드</a><a href="../../ko/aibom-n/index.html">AIBOM-N</a><a href="../../ko/about/index.html">소개</a></nav><div class="lang"><a href="../../technology/index.html" lang="en">English</a><b lang="ko">한국어</b><a href="../../zh-tw/technology/index.html" lang="zh-Hant">繁體中文</a><a href="../../zh-cn/technology/index.html" lang="zh-Hans">简体中文</a></div></header>
 <section class="head1"><div class="two"><div><h1>CoA가 배우는 방법</h1><p>CoA의 뉴런은 저마다 얼마나 굳었는지를 나타내는 값을 하나씩 가집니다. 이 값 하나가 배우는 속도와 보호를 함께 정합니다. 아래 네 단계가 글 조각마다 되풀이됩니다.</p>
 <div class="steps" id="steps"><button type="button"><b>읽기</b><span>글 조각을 하나 읽고, 정해진 크기의 상태에 섞어 넣습니다. 지나간 글을 따로 쌓아 두지 않습니다.</span></button><button type="button"><b>겨루기</b><span>뉴런들이 이 입력에 얼마나 강하게 반응하는지 겨룹니다. 강하게 반응한 뉴런만 켜집니다.</span></button><button type="button"><b>굳히기</b><span>자주 이기는 뉴런은 점점 굳고, 덜 쓰이는 뉴런은 풀립니다. 기준선을 넘은 뉴런은 보호됩니다.</span></button><button type="button"><b>배우기</b><span>틀린 만큼 가중치를 고칩니다. 보호된 뉴런은 건너뛰고, 아직 굳지 않은 뉴런만 고칩니다.</span></button></div>
 <button class="txt" id="play" type="button" data-on="멈춤" data-off="자동 재생">멈춤</button></div>

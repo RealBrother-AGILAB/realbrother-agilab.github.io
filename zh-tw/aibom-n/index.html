@@ -89,11 +89,12 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 @media(max-width:620px){#heads{height:470px}.pair{font-size:15px}}
 .slots span button{white-space:nowrap}.led td{white-space:normal!important}
 @media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
+@media(max-width:620px){.nav{gap:0 15px;font-size:15px}}
 </style>
 </head>
 <body>
 <main>
-<div class="dark"><header><strong><a href="../../zh-tw/index.html">AGI Lab</a></strong><span>里爾兄弟股份有限公司</span><nav class="nav"><a href="../../zh-tw/technology/index.html">CoA 技術</a><a href="../../zh-tw/aibom-n/index.html" aria-current=page>AIBOM-N</a><a href="../../zh-tw/about/index.html">關於我們</a></nav><div class="lang"><a href="../../aibom-n/index.html" lang="en">English</a><a href="../../ko/aibom-n/index.html" lang="ko">한국어</a><b lang="zh-Hant">繁體中文</b><a href="../../zh-cn/aibom-n/index.html" lang="zh-Hans">简体中文</a></div></header>
+<div class="dark"><header><strong><a href="../../zh-tw/index.html">AGI Lab</a></strong><span>里爾兄弟股份有限公司</span><nav class="nav"><a href="../../zh-tw/technology/index.html">CoA 技術</a><a href="../../zh-tw/playground/index.html">遊樂場</a><a href="../../zh-tw/aibom-n/index.html" aria-current=page>AIBOM-N</a><a href="../../zh-tw/about/index.html">關於我們</a></nav><div class="lang"><a href="../../aibom-n/index.html" lang="en">English</a><a href="../../ko/aibom-n/index.html" lang="ko">한국어</a><b lang="zh-Hant">繁體中文</b><a href="../../zh-cn/aibom-n/index.html" lang="zh-Hans">简体中文</a></div></header>
 <section class="head1 dark"><h1>以神經元為單位，確認 AI 模型是否仍是已簽章的原始版本</h1><p class="lead">AIBOM-N 是 AI 模型的零組件清單。它為每個神經元、注意力頭與 MoE 專家留下指紋並簽章。即使模型轉換為 INT4 等較低精度，仍可確認它是否來自原始版本，並指出哪些神經元被改動。</p><div class="btns"><a class="act" href="https://github.com/RealBrother-AGILAB/aibom-n">公開程式碼</a><a class="act line" href="https://github.com/RealBrother-AGILAB/aibom-n-ledgers">已簽章帳本</a></div>
 <canvas id="map" data-auto role="img" aria-label="以橘色標示 25 個被替換神經元位置的圖"></canvas><div class="read"><span id="spot">指向地圖即可查看每個神經元的結果。</span><b id="found"></b></div>
 <div class="head" style="align-items:start;margin-top:14px"><p class="note" style="margin:0;max-width:52em">圖中為 SmolLM2-135M 的 46,080 個神經元。每一橫列是一層，最上方為第 0 層，最左側為第 0 個神經元。我們混入另一模型的 25 個神經元並轉換為 INT4 後進行檢查，25 個全部找出，沒有誤判。橘色為實際混入的位置。</p><button class="act line" id="scan" type="button">重播檢查過程</button></div></section></div>

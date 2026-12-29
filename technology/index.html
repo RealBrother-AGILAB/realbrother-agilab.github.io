@@ -89,11 +89,12 @@ pre{background:#0002;border:1px solid #ffffff30;padding:18px;margin:14px 0 0;fon
 @media(max-width:620px){#heads{height:470px}.pair{font-size:15px}}
 .slots span button{white-space:nowrap}.led td{white-space:normal!important}
 @media(max-width:620px){.steps button{grid-template-columns:7.6em minmax(0,1fr)}.steps b{font-size:15.5px;line-height:1.45}.info th,.info td{padding-block:0!important}}
+@media(max-width:620px){.nav{gap:0 15px;font-size:15px}}
 </style>
 </head>
 <body>
 <main>
-<header><strong><a href="../index.html">AGI Lab</a></strong><span>Real Brother Inc.</span><nav class="nav"><a href="../technology/index.html" aria-current=page>CoA technology</a><a href="../aibom-n/index.html">AIBOM-N</a><a href="../about/index.html">About</a></nav><div class="lang"><b lang="en">English</b><a href="../ko/technology/index.html" lang="ko">한국어</a><a href="../zh-tw/technology/index.html" lang="zh-Hant">繁體中文</a><a href="../zh-cn/technology/index.html" lang="zh-Hans">简体中文</a></div></header>
+<header><strong><a href="../index.html">AGI Lab</a></strong><span>Real Brother Inc.</span><nav class="nav"><a href="../technology/index.html" aria-current=page>CoA technology</a><a href="../playground/index.html">Playground</a><a href="../aibom-n/index.html">AIBOM-N</a><a href="../about/index.html">About</a></nav><div class="lang"><b lang="en">English</b><a href="../ko/technology/index.html" lang="ko">한국어</a><a href="../zh-tw/technology/index.html" lang="zh-Hant">繁體中文</a><a href="../zh-cn/technology/index.html" lang="zh-Hans">简体中文</a></div></header>
 <section class="head1"><div class="two"><div><h1>How CoA learns</h1><p>Each CoA neuron carries one value that says how consolidated it is. That single value sets both how fast the neuron learns and whether it is protected. The four steps below repeat for every piece of text.</p>
 <div class="steps" id="steps"><button type="button"><b>Read</b><span>Reads one piece of text and blends it into a state of fixed size. Past text is not stored separately.</span></button><button type="button"><b>Compete</b><span>Neurons compete on how strongly they respond to this input. Only the strongest switch on.</span></button><button type="button"><b>Consolidate</b><span>Neurons that win often consolidate, and those used less loosen again. A neuron past the threshold is protected.</span></button><button type="button"><b>Learn</b><span>Corrects the weights according to the error. Protected neurons are skipped; only those not yet consolidated change.</span></button></div>
 <button class="txt" id="play" type="button" data-on="Pause" data-off="Play">Pause</button></div>
